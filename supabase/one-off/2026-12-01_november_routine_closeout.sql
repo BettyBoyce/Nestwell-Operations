@@ -4,6 +4,7 @@
 --
 --   Landon: target $110.00 → 17 days × $6.25 = $106.25
 --   Maxine: target  $75.00 → 12 days × $6.25 =  $75.00
+--   Renlee: target  $20.00 →  8 days × $2.50 =  $20.00
 --
 -- Days already completed count toward the total. If short, the earliest unfinished weekdays are
 -- filled in; if over (e.g. an earlier version of this script marked every day), the latest days are
@@ -61,6 +62,7 @@ end $$;
 
 select pg_temp.set_november_routine_pay('landonb', 110.00);
 select pg_temp.set_november_routine_pay('maxineb', 75.00);
+select pg_temp.set_november_routine_pay('renleeb', 20.00);
 
 -- Show November totals
 select p.display_name as crew_member,
@@ -68,6 +70,6 @@ select p.display_name as crew_member,
        coalesce(sum(rd.amount), 0) as november_earned
   from public.profiles p
   left join public.routine_days rd on rd.kid_id = p.id and rd.day between '2026-11-01' and '2026-11-30'
- where lower(p.username) in ('landonb', 'maxineb')
+ where lower(p.username) in ('landonb', 'maxineb', 'renleeb')
  group by p.display_name
  order by p.display_name;
