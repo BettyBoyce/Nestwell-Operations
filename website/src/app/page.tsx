@@ -2,7 +2,7 @@ import Link from "next/link";
 import { audiences, faqs, included, site } from "@/content/site";
 import { featured, spaces } from "@/content/spaces";
 import Image from "next/image";
-import { BambooMist, Hanko, Meadowlark, PineIslands, Seigaiha, SpiralClouds } from "@/components/Art";
+import { BambooMist, Hanko, NestingFlicker, PineIslands, Seigaiha, SpiralClouds } from "@/components/Art";
 import { SpaceCard } from "@/components/SpaceCard";
 import { CtaBand, Faq, JsonLd, faqJsonLd } from "@/components/Chrome";
 
@@ -41,7 +41,7 @@ export default function Home() {
           <div className="hero__art">
             <div className="hero__sun" />
             <BambooMist className="hero__mist" seed={21} poles={7} />
-            <Meadowlark className="hero__bird" />
+            <NestingFlicker className="hero__bird" />
             <Hanko className="hero__hanko" size={52} />
           </div>
         </div>

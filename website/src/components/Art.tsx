@@ -35,58 +35,167 @@ export function NestMark({ size = 40, title = "Nestwell" }: { size?: number; tit
 }
 
 /* ------------------------------------------------------------------ */
-/* Western meadowlark — loose ink line over a watercolor wash          */
+/* Northern flicker (red-shafted, the Oregon form) — ink over wash      */
 /* ------------------------------------------------------------------ */
-export function Meadowlark({ className, style }: { className?: string; style?: CSSProperties }) {
-  const body =
-    "M141 57 C 134 43, 114 40, 104 52 C 90 66, 72 96, 64 128 L 36 168 L 48 171 L 74 150 C 86 156, 104 156, 118 148 C 142 136, 152 104, 146 76 C 145 70, 144 66, 142 62";
-  return (
-    <svg viewBox="0 0 200 230" className={className} style={style} role="img" aria-label="A western meadowlark, Oregon's state bird">
-      <defs>
-        <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" />
-          <feDisplacementMap in="SourceGraphic" scale="14" />
-          <feGaussianBlur stdDeviation="1.4" />
-        </filter>
-        <filter id="inky">
-          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" />
-          <feDisplacementMap in="SourceGraphic" scale="1.6" />
-        </filter>
-      </defs>
+const FLICKER_BODY =
+  "M151 55 C 146 43, 130 41, 121 50 C 108 63, 90 86, 83 112 C 79 126, 81 138, 88 148 L 38 178 L 46 187 L 97 160 C 110 166, 128 162, 138 150 C 152 132, 156 106, 152 84 C 151 74, 153 64, 151 55";
 
-      {/* bamboo perch */}
+function FlickerDefs() {
+  return (
+    <defs>
+      <filter id="wash" x="-20%" y="-20%" width="140%" height="140%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" />
+        <feDisplacementMap in="SourceGraphic" scale="12" />
+        <feGaussianBlur stdDeviation="1.2" />
+      </filter>
+      <filter id="inky">
+        <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3" />
+        <feDisplacementMap in="SourceGraphic" scale="1.6" />
+      </filter>
+    </defs>
+  );
+}
+
+/** The bird itself, drawn in a 200x230 box, facing right. `flying` adds the raised wing. */
+function FlickerBird({ withFold = true }: { withFold?: boolean }) {
+  const r = rng(41);
+  const spots = Array.from({ length: 30 }, () => {
+    const t = r();
+    const y = 100 + t * 50;
+    const half = 17 - Math.abs(t - 0.45) * 12;
+    return { x: 133 + (r() - 0.5) * 2 * half, y, rr: 1.5 + r() * 1.1 };
+  });
+  return (
+    <>
+      {/* washes */}
+      <g filter="url(#wash)">
+        <path d={FLICKER_BODY + " Z"} fill="#a88a6a" opacity=".42" />
+        <ellipse cx="133" cy="122" rx="17" ry="32" fill="#efdcbc" opacity=".85" />
+        <path d="M90 100 C 98 84, 110 70, 122 60 C 112 84, 104 112, 102 150 C 92 140, 86 120, 90 100 Z" fill="#8c6b4c" opacity=".55" />
+        <ellipse cx="141" cy="65" rx="11" ry="9" fill="#b8b3ab" opacity=".9" />
+        <path d="M122 52 C 130 42, 146 42, 151 54 C 142 50, 132 50, 122 56 Z" fill="#7a5a3c" opacity=".8" />
+        <path d="M40 180 L 70 165 L 74 171 L 47 186 Z" fill="var(--ink)" opacity=".7" />
+      </g>
+      {/* ink line, drawn twice for a hand-sketched feel */}
+      <g fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" filter="url(#inky)">
+        <path d={FLICKER_BODY} strokeWidth="2" />
+        <path d={FLICKER_BODY} strokeWidth="1" opacity=".5" transform="translate(1.6 -1.2) rotate(.6 100 100)" />
+        {/* long, slightly curved bill */}
+        <path d="M151 58 C 163 60, 176 63, 187 69 C 175 69, 163 68, 152 67" strokeWidth="1.6" fill="var(--ink)" fillOpacity=".75" />
+        {/* black crescent bib */}
+        <path d="M121 86 C 129 96, 144 96, 152 85" strokeWidth="6" />
+        {/* tail feathers */}
+        <path d="M86 150 L 44 182" strokeWidth=".9" opacity=".6" />
+      </g>
+      {/* red "mustache" of the red-shafted male */}
+      <path d="M147 70 C 143 73, 139 75, 134 76" stroke="var(--persimmon)" strokeWidth="3.4" strokeLinecap="round" fill="none" />
+      {/* spotted breast */}
+      <g fill="var(--ink)" opacity=".85">
+        {spots.map((d, i) => (
+          <circle key={i} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.rr.toFixed(1)} />
+        ))}
+      </g>
+      {/* folded wing with barring */}
+      {withFold && (
+        <g className="flicker__fold" fill="none" stroke="var(--ink)" strokeLinecap="round">
+          <path d="M120 60 C 104 80, 94 112, 96 150" strokeWidth="1.6" />
+          <path d="M104 86 l 8 3 M 100 98 l 9 3 M 98 110 l 9 2 M 97 122 l 9 2 M 97 134 l 8 1" strokeWidth="1.3" opacity=".75" />
+        </g>
+      )}
+      <circle cx="141" cy="60" r="2.5" fill="var(--ink)" />
+    </>
+  );
+}
+
+/** Stick nest: back half (behind the bird) and front rim (in front of it). */
+function NestHalf({ front }: { front?: boolean }) {
+  const r = rng(front ? 88 : 61);
+  const sticks = Array.from({ length: front ? 18 : 10 }, () => {
+    const y0 = front ? 168 + r() * 30 : 160 + r() * 8;
+    const x0 = 34 + r() * 30;
+    const x1 = 144 + r() * 32;
+    const y1 = y0 + (r() - 0.5) * 14;
+    const sag = front ? 6 + r() * 10 : -(3 + r() * 5);
+    const mx = (x0 + x1) / 2 + (r() - 0.5) * 20;
+    return { d: `M${x0.toFixed(0)} ${y0.toFixed(0)} Q ${mx.toFixed(0)} ${((y0 + y1) / 2 + sag).toFixed(0)} ${x1.toFixed(0)} ${y1.toFixed(0)}`, w: 0.8 + r() * 1.1, o: 0.3 + r() * 0.4 };
+  });
+  const twigs = front
+    ? ["M40 172 L 26 166", "M164 176 L 182 170", "M58 196 L 46 204", "M150 194 L 168 202", "M118 200 L 126 210"]
+    : ["M56 160 L 44 150", "M150 158 L 166 148"];
+  return (
+    <>
+      {front ? (
+        <path filter="url(#wash)" d="M38 168 C 70 178, 138 178, 170 168 C 168 192, 140 208, 104 208 C 68 208, 40 192, 38 168 Z" fill="#8a6a48" opacity=".5" />
+      ) : (
+        <ellipse filter="url(#wash)" cx="104" cy="166" rx="64" ry="10" fill="#5a4632" opacity=".55" />
+      )}
+      <g fill="none" stroke="var(--ink)" strokeLinecap="round" filter="url(#inky)">
+        {sticks.map((t, i) => (
+          <path key={i} d={t.d} strokeWidth={t.w.toFixed(2)} opacity={t.o.toFixed(2)} />
+        ))}
+        {twigs.map((d) => (
+          <path key={d} d={d} strokeWidth="1.3" />
+        ))}
+      </g>
+    </>
+  );
+}
+
+/** Static flicker on a bamboo perch (contact page, 404). */
+export function Flicker({ className, style }: { className?: string; style?: CSSProperties }) {
+  return (
+    <svg viewBox="0 0 200 230" className={className} style={style} role="img" aria-label="A northern flicker">
+      <FlickerDefs />
       <g stroke="var(--ink)" strokeLinecap="round" fill="none" filter="url(#inky)">
         <path d="M4 203 L 196 199" strokeWidth="2.2" />
         <path d="M18 209 L 150 206" strokeWidth="1.2" opacity=".7" />
-        <path d="M150 196 L 151 207" strokeWidth="2.4" />
       </g>
-
-      {/* washes */}
-      <g filter="url(#wash)">
-        <path d={body + " Z"} fill="#8E9A8F" opacity=".38" />
-        <ellipse cx="130" cy="102" rx="16" ry="28" fill="var(--gold)" opacity=".55" />
-        <path d="M150 56 L 172 62 L 148 66 Z" fill="#E7C489" opacity=".9" />
+      <g transform="translate(0 14)">
+        <FlickerBird />
       </g>
-
-      {/* ink line, drawn twice for a hand-sketched feel */}
-      <g fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" filter="url(#inky)">
-        <path d={body} strokeWidth="2" />
-        <path d={body} strokeWidth="1" opacity=".55" transform="translate(1.6 -1.2) rotate(.6 100 100)" />
-        {/* beak */}
-        <path d="M141 58 L 172 62 L 143 66" strokeWidth="1.6" />
-        <path d="M143 62 L 170 62" strokeWidth=".8" />
-        {/* wing */}
-        <path d="M101 74 C 86 92, 78 118, 78 146" strokeWidth="1.6" />
-        <path d="M96 96 C 92 108, 92 122, 96 136" strokeWidth="1" opacity=".7" />
-        <path d="M112 66 C 106 72, 104 80, 106 86" strokeWidth="1" opacity=".7" />
-        {/* black V on the breast */}
-        <path d="M120 86 L 131 104 L 143 82" strokeWidth="3.4" opacity=".9" />
-        {/* legs + feet */}
-        <path d="M100 152 L 96 201 M 96 201 L 84 205 M 96 201 L 108 204" strokeWidth="1.5" />
-        <path d="M113 150 L 118 199 M 118 199 L 106 203 M 118 199 L 129 202" strokeWidth="1.5" />
+      <g stroke="var(--ink)" strokeLinecap="round" fill="none" filter="url(#inky)">
+        <path d="M100 176 L 96 201 M 96 201 L 84 205 M 96 201 L 108 204" strokeWidth="1.5" />
       </g>
-      <circle cx="126" cy="56" r="2.6" fill="var(--ink)" />
     </svg>
+  );
+}
+
+/**
+ * Home-page hero: a flicker flies in, flapping its salmon-red wings, and settles
+ * into a stick nest on the branch. Three stacked layers so the nest's front rim
+ * sits in front of the bird. Motion is CSS only and is skipped for visitors who
+ * ask for reduced motion.
+ */
+export function NestingFlicker({ className }: { className?: string }) {
+  return (
+    <div className={`nesting ${className ?? ""}`} role="img" aria-label="A northern flicker landing in its nest">
+      <svg viewBox="0 0 200 230" className="nesting__layer" aria-hidden="true">
+        <FlickerDefs />
+        <g stroke="var(--ink)" strokeLinecap="round" fill="none" filter="url(#inky)">
+          <path d="M2 196 L 198 190" strokeWidth="2.4" />
+          <path d="M14 202 L 120 199" strokeWidth="1.2" opacity=".7" />
+          <path d="M176 191 C 184 182, 188 176, 196 172" strokeWidth="1.4" />
+        </g>
+        <NestHalf />
+      </svg>
+      <div className="nesting__fly">
+        <div className="nesting__idle">
+          <svg viewBox="0 0 200 230" className="nesting__layer" aria-hidden="true">
+            <g transform="translate(0 8)">
+              <FlickerBird />
+              {/* raised wing, only seen in flight: salmon underside with red shafts */}
+              <g className="nesting__wing">
+                <path d="M120 64 C 108 34, 78 8, 34 0 C 44 14, 52 22, 62 30 C 70 44, 80 58, 94 76 Z" fill="var(--persimmon-wash)" stroke="var(--ink)" strokeWidth="1.6" strokeLinejoin="round" />
+                <path d="M112 58 L 52 10 M 106 64 L 50 22 M 100 70 L 62 38" stroke="var(--persimmon)" strokeWidth="1.3" strokeLinecap="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <svg viewBox="0 0 200 230" className="nesting__layer" aria-hidden="true">
+        <NestHalf front />
+      </svg>
+    </div>
   );
 }
 

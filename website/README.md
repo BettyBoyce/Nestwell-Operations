@@ -20,8 +20,8 @@ Also built in: `sitemap.xml`, `robots.txt`, Google structured data (LodgingBusin
   The three homes there now are **sample listings** (yellow "Sample listing" tag). Replace them with your real homes before launch.
 
 ## Look & feel
-Washi-paper cream, sumi ink lines, Oregon forest green, pine-island sage, Pacific mist, persimmon/vermilion, indigo, the copper nest and meadowlark gold.
-The bird is a **western meadowlark** (Oregon's state bird), drawn in a loose ink-and-wash line. The red seal reads **巣** (*su*, "nest").
+Washi-paper cream, sumi ink lines, Oregon forest green, pine-island sage, Pacific mist, persimmon/vermilion, indigo, the copper nest and a touch of flicker red.
+The bird is a **northern flicker** (the red-shafted form found in Oregon), drawn in a loose ink-and-wash line. On the home page it flies in and settles into a stick nest; visitors who turn off motion just see it resting there. The red seal reads **巣** (*su*, "nest").
 Japanese textile motifs (seigaiha waves, pine islands, bamboo mist, spiral clouds) are all drawn in code (`src/components/Art.tsx`), and homes use them as covers until real photos are added.
 Fonts: DM Serif Display + DM Sans (the existing brand fonts).
 

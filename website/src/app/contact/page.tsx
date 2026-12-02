@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { site } from "@/content/site";
 import { spaces } from "@/content/spaces";
 import { InquiryForm } from "./InquiryForm";
-import { Meadowlark, Hanko } from "@/components/Art";
+import { Flicker, Hanko } from "@/components/Art";
 
 export const metadata: Metadata = {
   title: "Check Availability",
@@ -40,7 +40,7 @@ export default function Contact() {
             </li>
           </ul>
           <div className="contact__bird">
-            <Meadowlark />
+            <Flicker />
             <Hanko size={40} className="contact__hanko" />
           </div>
         </div>
