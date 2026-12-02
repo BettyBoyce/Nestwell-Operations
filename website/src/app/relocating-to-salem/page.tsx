@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { featured } from "@/content/spaces";
 import { Landing } from "@/components/Landing";
 import { PineIslands } from "@/components/Art";
 
@@ -31,6 +32,7 @@ const faqs = [
 export default function Relocating() {
   return (
     <Landing
+      photos={[featured.kitchen, featured.gallery]}
       tone="sage"
       inquiryFor="relocating"
       eyebrow="Relocating to Salem, Oregon"

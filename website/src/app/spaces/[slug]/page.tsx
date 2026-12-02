@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${s.name}: Furnished ${s.bedrooms}-Bed ${s.kind} in ${s.neighborhood}`,
     description: `${s.summary} Fully furnished month-to-month rental in ${s.neighborhood}, Salem OR. ${bedsLabel(s)}.`,
     alternates: { canonical: `/spaces/${s.slug}` },
-    openGraph: s.photos[0] ? { images: [s.photos[0]] } : undefined,
+    openGraph: s.photos[0] ? { images: [s.photos[0].src] } : undefined,
   };
 }
 
@@ -40,7 +40,7 @@ export default async function SpacePage({ params }: Props) {
     occupancy: { "@type": "QuantitativeValue", maxValue: s.sleeps },
     petsAllowed: s.petsConsidered,
     address: { "@type": "PostalAddress", addressLocality: "Salem", addressRegion: "OR", addressCountry: "US" },
-    ...(s.photos.length && { photo: s.photos.map((p) => `${site.url}${p}`) }),
+    ...(s.photos.length && { image: s.photos.map((p) => `${site.url}${p.src}`) }),
   };
 
   return (
@@ -94,10 +94,10 @@ export default async function SpacePage({ params }: Props) {
       {s.photos.length > 1 && (
         <section className="section section--tight">
           <div className="wrap gallery">
-            {s.photos.slice(1).map((p, i) => (
-              <div key={p} className="gallery__item">
-                <Image src={p} alt={`${s.name} photo ${i + 2}`} fill sizes="(max-width: 760px) 100vw, 50vw" className="cover-img" />
-              </div>
+            {s.photos.slice(1).map((p) => (
+              <a key={p.src} href={p.src} className="gallery__item" target="_blank" rel="noopener">
+                <Image src={p.src} alt={p.alt} width={p.w} height={p.h} sizes="(max-width: 760px) 100vw, (max-width: 1020px) 50vw, 33vw" />
+              </a>
             ))}
           </div>
         </section>

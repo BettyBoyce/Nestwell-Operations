@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { audiences, faqs, included, site } from "@/content/site";
-import { spaces } from "@/content/spaces";
+import { featured, spaces } from "@/content/spaces";
+import Image from "next/image";
 import { BambooMist, Hanko, Meadowlark, PineIslands, Seigaiha, SpiralClouds } from "@/components/Art";
 import { SpaceCard } from "@/components/SpaceCard";
 import { CtaBand, Faq, JsonLd, faqJsonLd } from "@/components/Chrome";
@@ -46,6 +47,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* LOOK INSIDE */}
+      <section className="section section--tight">
+        <div className="wrap mosaic">
+          <figure className="mosaic__a">
+            <Image src={featured.living.src} alt={featured.living.alt} fill sizes="(max-width: 760px) 100vw, 60vw" className="cover-img" />
+          </figure>
+          <figure className="mosaic__b">
+            <Image src={featured.kitchen.src} alt={featured.kitchen.alt} fill sizes="(max-width: 760px) 100vw, 40vw" className="cover-img" />
+          </figure>
+          <figure className="mosaic__c">
+            <Image src="/photos/iron-bed.jpg" alt="Bedroom with an iron bed, mustard duvet and bedside lamps" fill sizes="(max-width: 760px) 50vw, 20vw" className="cover-img" />
+          </figure>
+          <figure className="mosaic__d">
+            <Image src={featured.stainedGlass.src} alt={featured.stainedGlass.alt} fill sizes="(max-width: 760px) 50vw, 20vw" className="cover-img" />
+          </figure>
+        </div>
+      </section>
+
       {/* WHO WE HOUSE */}
       <section className="section">
         <div className="wrap">
@@ -83,6 +102,9 @@ export default function Home() {
             <p>
               When you’ve just lost the use of your home, or you’re starting fresh in a new city, the last thing you need is a trip to buy sheets and a can opener. We set up every Nestwell home the way we’d want it for our own family.
             </p>
+            <figure className="included__photo">
+              <Image src="/photos/stocked-cabinet.jpg" alt="Kitchen cabinet stocked with bowls, plates and mugs" width={1336} height={2000} sizes="(max-width: 760px) 100vw, 30vw" />
+            </figure>
           </div>
           <ol className="included__list">
             {included.map((it, i) => (
@@ -110,9 +132,9 @@ export default function Home() {
               See all spaces →
             </Link>
           </div>
-          <div className="space-grid">
+          <div className={`space-grid${spaces.length === 1 ? " space-grid--one" : ""}`}>
             {spaces.slice(0, 3).map((s, i) => (
-              <SpaceCard key={s.slug} space={s} index={i} />
+              <SpaceCard key={s.slug} space={s} index={i} wide={spaces.length === 1} />
             ))}
           </div>
         </div>

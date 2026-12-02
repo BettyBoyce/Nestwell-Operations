@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import type { Photo } from "@/content/spaces";
 import type { ReactNode } from "react";
 import { spaces } from "@/content/spaces";
 import { SpaceCard } from "./SpaceCard";
@@ -23,6 +25,7 @@ export function Landing({
   ctaTitle,
   ctaText,
   inquiryFor,
+  photos,
 }: {
   eyebrow: string;
   title: ReactNode;
@@ -40,6 +43,7 @@ export function Landing({
   ctaTitle?: string;
   ctaText?: string;
   inquiryFor: string;
+  photos?: Photo[];
 }) {
   return (
     <>
@@ -76,6 +80,18 @@ export function Landing({
         </div>
       </section>
 
+      {photos && photos.length > 0 && (
+        <section className="section section--tight">
+          <div className="wrap photo-pair">
+            {photos.map((p) => (
+              <figure key={p.src}>
+                <Image src={p.src} alt={p.alt} fill sizes="(max-width: 760px) 100vw, 50vw" className="cover-img" />
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
       <section className="section section--paper2">
         <div className="wrap">
           <div className="section__head">
@@ -105,9 +121,9 @@ export function Landing({
               See all spaces →
             </Link>
           </div>
-          <div className="space-grid">
+          <div className={`space-grid${spaces.length === 1 ? " space-grid--one" : ""}`}>
             {spaces.slice(0, 3).map((s, i) => (
-              <SpaceCard key={s.slug} space={s} index={i} />
+              <SpaceCard key={s.slug} space={s} index={i} wide={spaces.length === 1} />
             ))}
           </div>
         </div>

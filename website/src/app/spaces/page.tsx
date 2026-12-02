@@ -27,9 +27,9 @@ export default function Spaces() {
       </section>
       <section className="section">
         <div className="wrap">
-          <div className="space-grid">
+          <div className={`space-grid${spaces.length === 1 ? " space-grid--one" : ""}`}>
             {spaces.map((s, i) => (
-              <SpaceCard key={s.slug} space={s} index={i} />
+              <SpaceCard key={s.slug} space={s} index={i} wide={spaces.length === 1} />
             ))}
           </div>
           <p className="muted center" style={{ marginTop: "2.5rem" }}>

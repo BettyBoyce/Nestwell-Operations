@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { featured } from "@/content/spaces";
 import { Landing } from "@/components/Landing";
 import { SpiralClouds } from "@/components/Art";
 import { site } from "@/content/site";
@@ -33,6 +34,7 @@ const faqs = [
 export default function InsuranceHousing() {
   return (
     <Landing
+      photos={[featured.living, { src: "/photos/good-vibes-bed.jpg", w: 2000, h: 1336, alt: "Calm bedroom with fresh linens, bedside lamps and an embroidered pillow" }]}
       tone="indigo"
       inquiryFor="insurance"
       eyebrow="Insurance housing · Salem, Oregon"

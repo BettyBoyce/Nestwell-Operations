@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { featured } from "@/content/spaces";
 import { Landing } from "@/components/Landing";
 import { BambooMist } from "@/components/Art";
 
@@ -27,6 +28,7 @@ const faqs = [
 export default function Healthcare() {
   return (
     <Landing
+      photos={[featured.bedroomWindow, featured.kitchenToLiving]}
       tone="persimmon"
       inquiryFor="healthcare"
       eyebrow="Healthcare & corporate housing · Salem, Oregon"

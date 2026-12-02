@@ -7,8 +7,8 @@ export function SpaceCover({ space, priority, seed = 1 }: { space: Space; priori
   if (space.photos[0]) {
     return (
       <Image
-        src={space.photos[0]}
-        alt={`${space.name}, a furnished ${space.kind.toLowerCase()} in ${space.neighborhood}, Salem OR`}
+        src={space.photos[0].src}
+        alt={space.photos[0].alt}
         fill
         sizes="(max-width: 760px) 100vw, 33vw"
         priority={priority}
@@ -19,9 +19,9 @@ export function SpaceCover({ space, priority, seed = 1 }: { space: Space; priori
   return <SpaceArt art={space.art} seed={seed} />;
 }
 
-export function SpaceCard({ space, index = 0 }: { space: Space; index?: number }) {
+export function SpaceCard({ space, index = 0, wide }: { space: Space; index?: number; wide?: boolean }) {
   return (
-    <Link href={`/spaces/${space.slug}`} className="space-card">
+    <Link href={`/spaces/${space.slug}`} className={`space-card${wide ? " space-card--wide" : ""}`}>
       <div className="space-card__media">
         <SpaceCover space={space} seed={index + 1} />
         {space.sample && <span className="tag tag--sample">Sample listing</span>}

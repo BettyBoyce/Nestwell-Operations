@@ -1436,3 +1436,40 @@ p {
     scroll-behavior: auto !important;
   }
 }
+
+/* photos */
+.mosaic { display: grid; grid-template-columns: 3fr 2fr; grid-template-rows: 240px 240px; gap: 14px; }
+.mosaic figure, .photo-pair figure { position: relative; margin: 0; border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }
+.mosaic__a { grid-row: 1 / 3; }
+.mosaic__b { grid-column: 2; }
+.mosaic__c, .mosaic__d { display: none; }
+@media (min-width: 1021px) {
+  .mosaic { grid-template-columns: 5fr 3fr 2fr; }
+  .mosaic__b { grid-column: 2 / 4; }
+  .mosaic__c, .mosaic__d { display: block; }
+  .mosaic__c { grid-column: 2; grid-row: 2; }
+  .mosaic__d { grid-column: 3; grid-row: 2; }
+}
+.included__photo { margin: 1.6rem 0 0; border-radius: var(--radius); overflow: hidden; max-width: 320px; }
+.included__photo img { width: 100%; height: auto; display: block; }
+.photo-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.photo-pair figure { aspect-ratio: 3 / 2; }
+.space-grid--one { grid-template-columns: 1fr; }
+.space-card--wide { display: grid; grid-template-columns: 3fr 2fr; }
+.space-card--wide .space-card__media { aspect-ratio: auto; min-height: 380px; }
+.space-card--wide .space-card__body { padding: 36px 36px 30px; justify-content: center; }
+.space-card--wide h3 { font-size: 2rem; }
+.gallery { display: block; columns: 3 260px; column-gap: 14px; }
+.gallery__item { display: block; aspect-ratio: auto; margin: 0 0 14px; break-inside: avoid; }
+.gallery__item img { width: 100%; height: auto; display: block; transition: transform .4s; }
+.gallery__item:hover img { transform: scale(1.02); }
+@media (max-width: 760px) {
+  .mosaic { grid-template-columns: 1fr; grid-template-rows: 260px 200px; }
+  .mosaic__a { grid-row: auto; }
+  .mosaic__b { grid-column: auto; }
+  .photo-pair { grid-template-columns: 1fr; }
+  .space-card--wide { display: flex; }
+  .space-card--wide .space-card__media { min-height: 0; aspect-ratio: 4 / 3; }
+  .space-card--wide .space-card__body { padding: 22px 24px 20px; }
+  .gallery { columns: 1; }
+}
