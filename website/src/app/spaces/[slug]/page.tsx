@@ -39,6 +39,7 @@ export default async function SpacePage({ params }: Props) {
     numberOfBathroomsTotal: s.bathrooms,
     occupancy: { "@type": "QuantitativeValue", maxValue: s.sleeps },
     petsAllowed: s.petsConsidered,
+    ...(s.sqft && { floorSize: { "@type": "QuantitativeValue", value: s.sqft, unitCode: "FTK" } }),
     address: { "@type": "PostalAddress", addressLocality: "Salem", addressRegion: "OR", addressCountry: "US" },
     ...(s.photos.length && { image: s.photos.map((p) => `${site.url}${p.src}`) }),
   };
@@ -61,13 +62,28 @@ export default async function SpacePage({ params }: Props) {
                 {s.neighborhood} · {s.kind}
               </p>
               <h1>{s.name}</h1>
-              <p className="space-hero__meta">{bedsLabel(s)}</p>
+              <p className="space-hero__meta">
+                {bedsLabel(s)}
+                {s.sqft ? ` · ${s.sqft.toLocaleString()} sq ft` : ""}
+              </p>
               <p className="lede">{s.summary}</p>
               <dl className="facts">
                 <div>
                   <dt>Monthly</dt>
                   <dd>{s.monthlyFrom ? `From $${s.monthlyFrom.toLocaleString()}` : "Ask for rate"}</dd>
                 </div>
+                {s.utilities && (
+                  <div>
+                    <dt>Utilities</dt>
+                    <dd>{s.utilities}</dd>
+                  </div>
+                )}
+                {s.deposit !== undefined && (
+                  <div>
+                    <dt>Deposit</dt>
+                    <dd>${s.deposit.toLocaleString()}, refundable</dd>
+                  </div>
+                )}
                 <div>
                   <dt>Availability</dt>
                   <dd>{s.available}</dd>
@@ -78,13 +94,18 @@ export default async function SpacePage({ params }: Props) {
                 </div>
                 <div>
                   <dt>Pets</dt>
-                  <dd>{s.petsConsidered ? "Considered" : "Not in this home"}</dd>
+                  <dd>{s.petsConsidered ? "Case by case" : "Not in this home"}</dd>
                 </div>
               </dl>
               <div className="btn-row">
                 <Link href={`/contact?space=${s.slug}`} className="btn">
                   Ask about {s.name}
                 </Link>
+                {s.furnishedFinder && (
+                  <a href={s.furnishedFinder} className="btn btn--ghost" target="_blank" rel="noopener">
+                    View on Furnished Finder
+                  </a>
+                )}
               </div>
             </div>
           </div>
@@ -110,6 +131,16 @@ export default async function SpacePage({ params }: Props) {
             {s.description.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {s.rooms && (
+              <>
+                <h3>Beds</h3>
+                <ul className="pill-list">
+                  {s.rooms.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              </>
+            )}
             <h3>Highlights</h3>
             <ul className="pill-list">
               {s.highlights.map((h) => (
