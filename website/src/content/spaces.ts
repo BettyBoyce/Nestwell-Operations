@@ -43,7 +43,7 @@ const L = (slug: string, file: string, alt: string, h = 1333): Photo => ({ src: 
 const P = (slug: string, file: string, alt: string, w = 1333): Photo => ({ src: `/spaces/${slug}/${file}.jpg`, w, h: 2000, alt });
 
 const f = "the-flicker";
-const o = "mid-century-one-bedroom";
+const o = "the-flicker-nest";
 
 export const spaces: Space[] = [
   {
@@ -113,64 +113,81 @@ export const spaces: Space[] = [
   },
   {
     slug: o,
-    // TODO: real name and details come from this home's Furnished Finder listing.
-    name: "Mid-Century One-Bedroom",
-    neighborhood: "Salem",
-    kind: "Apartment",
+    name: "The Flicker Nest",
+    neighborhood: "Pringle Creek",
+    kind: "Guest cottage",
     bedrooms: 1,
     bathrooms: 1,
     sleeps: 2,
-    available: "Ask about dates",
+    sqft: 400,
+    monthlyFrom: 2275,
+    deposit: 500,
+    utilities: "Included",
+    available: "Available now",
     summary:
-      "A bright, mid-century one-bedroom with a full kitchen, in-unit laundry and treetop views. Calm, warm and ready to live in.",
+      "A bright 400 sq ft mid-century guest cottage above a detached garage in Pringle Creek. One queen bedroom, a full kitchen, laundry and parking for two. Utilities included.",
     description: [
-      "This home is warm wood, deep green velvet and afternoon light through the trees. It’s furnished the way you’d furnish your own place: a real sofa and reading chair, a gallery wall, a queen bed with soft linens, and a kitchen you’ll actually cook in.",
-      "The kitchen has stainless appliances, a quartz breakfast bar with seating for two and a good coffee maker. Ductless heating and air keeps every season comfortable, the smart TV is ready for your streaming accounts, and the washer/dryer is right in the unit.",
-      "Blackout curtains in the bedroom make it easy to sleep in, whether you work nights or just need rest after a hard week.",
+      "The Flicker Nest is a light-filled one-bedroom tucked above a detached garage, so there’s no one above or below you. Green velvet sofa, a leather sling chair, a gallery wall around The Great Wave, and windows full of trees. It’s small, calm and put together with care.",
+      "The kitchen is a real one: quartz breakfast bar for two, full-size fridge, dishwasher, microwave, a good coffee maker, spices, and plates, glasses and cookware for actual meals. The smart TV is ready for your streaming accounts, room-darkening shades help you sleep in, and the washer and dryer are tucked behind a curtain with hangers and detergent waiting.",
+      "Outside your door is a shared garden with raised beds of herbs and vegetables, a little lavender field and native flowers full of hummingbirds. Pringle Creek’s walking and biking trails start right there, and the neighborhood is dog-friendly. Prismatic Coffee is two blocks away, and the community hall has pool and ping-pong tables, yoga, Essentrics, book clubs and crafting groups.",
     ],
     highlights: [
-      "Queen bed with blackout curtains",
-      "Full kitchen + breakfast bar",
-      "In-unit washer/dryer",
+      "Queen bed + room-darkening shades",
+      "400 sq ft, nobody above or below",
+      "Utilities & WiFi included",
+      "Full kitchen + dishwasher",
+      "Washer & dryer",
       "Heating & air conditioning",
       "Smart TV",
-      "Keyless entry",
-      "Treetop views",
+      "Parking for 2 vehicles",
+      "Housekeeping available",
+      "Non-smoking",
     ],
-    nearby: ["Groceries nearby", "Easy access to downtown Salem", "Close to I-5"],
-    petsConsidered: false,
+    nearby: [
+      "Prismatic Coffee, 2 blocks",
+      "Shared garden & lavender field",
+      "Pringle Creek trails",
+      "~10 min to downtown Salem",
+      "Under 10 min to Salem Hospital",
+    ],
+    rooms: ["Bedroom: queen"],
+    petsConsidered: true,
+    furnishedFinder: "https://www.furnishedfinder.com/property/384010_1",
     art: "pine",
     photos: [
       L(o, "living-room", "Living room with a green velvet sofa, mustard pillows and a framed northern flicker print"),
+      L(o, "table-setting", "Breakfast bar set for two with terracotta dishes, looking into the sunny living room"),
       L(o, "gallery-wall", "Mid-century living room with a walnut cabinet, leather sling chair and a gallery wall featuring The Great Wave print"),
       L(o, "kitchen", "Kitchen with quartz breakfast bar, two stools, stainless refrigerator and coffee maker"),
-      L(o, "bedroom", "Bedroom with a queen bed, wood headboard, sage linens and a woven lumbar pillow"),
-      L(o, "kitchen-to-living", "Open kitchen looking into the living room and its gallery wall"),
-      L(o, "bedroom-window", "Bedroom window with blackout curtains and a vintage Venice painting"),
       P(o, "breakfast-bar", "Breakfast bar with black stools and floating walnut shelves"),
-      L(o, "laundry", "Front-loading washer/dryer tucked behind linen curtains"),
-      P(o, "bathroom", "Bathroom with walk-in shower, dark wood vanity and hexagon floor"),
-      P(o, "stained-glass", "Stained glass suncatcher and two carved wooden birds on the windowsill"),
+      L(o, "kitchen-to-living", "Open kitchen looking into the living room and its gallery wall"),
+      L(o, "bedroom", "Bedroom with a queen bed, wood headboard, sage linens and a woven lumbar pillow"),
+      L(o, "bedroom-window", "Bedroom window with room-darkening curtains and a vintage Venice painting"),
+      P(o, "bedroom-nightstand", "Queen bed and wooden nightstand by a tree-filled window"),
+      P(o, "bathroom", "Bathroom with shower, dark wood vanity and hexagon floor"),
       P(o, "bathroom-vanity", "Bathroom vanity with green towels and brass butterflies", 1289),
-      L(o, "window-shelf", "Clerestory window shelf with books, a trailing plant and stained glass", 1302),
-      L(o, "entry", "Entry with a round wood mirror and key hooks, looking toward the living room", 1354),
-      P(o, "shower", "Walk-in shower with a yellow-and-white curtain"),
+      P(o, "laundry", "Washer and dryer behind linen curtains, with hangers and detergent", 1261),
+      L(o, "glassware", "Cabinet of amber glassware, wine glasses and terracotta plates and bowls"),
+      P(o, "spices", "Wooden spice tray with paprika, thyme, coriander and a pepper grinder", 1349),
       L(o, "bird-shelf", "Walnut shelf with a bird painting, dried flowers and books", 1298),
-      L(o, "remotes", "Rattan and capiz tray with the air conditioner and TV remotes"),
+      L(o, "window-shelf", "Clerestory window shelf with books, a trailing plant and stained glass", 1302),
+      P(o, "stained-glass", "Stained glass suncatcher and two carved wooden birds on the windowsill"),
+      L(o, "entry", "Entry with a round wood mirror and key hooks, looking toward the living room", 1354),
+      P(o, "shower", "Shower with a yellow-and-white curtain"),
     ],
   },
 ];
 
 /** A few favorite shots used around the site (home page, landing pages). */
-const oneBed = spaces.find((s) => s.slug === o)!.photos;
+const nest = (file: string) => spaces.find((s) => s.slug === o)!.photos.find((p) => p.src.endsWith(`/${file}.jpg`))!;
 export const featured = {
-  living: oneBed[0],
-  gallery: oneBed[1],
-  kitchen: oneBed[2],
-  bedroom: oneBed[3],
-  kitchenToLiving: oneBed[4],
-  bedroomWindow: oneBed[5],
-  stainedGlass: oneBed[9],
+  living: nest("living-room"),
+  gallery: nest("gallery-wall"),
+  kitchen: nest("kitchen"),
+  bedroom: nest("bedroom"),
+  kitchenToLiving: nest("kitchen-to-living"),
+  bedroomWindow: nest("bedroom-window"),
+  stainedGlass: nest("stained-glass"),
 };
 
 export function getSpace(slug: string) {
