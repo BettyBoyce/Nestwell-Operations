@@ -1,5 +1,7 @@
 # Nestwell brand assets
 
+> The full brand kit (logos, artwork, colors, fonts, voice and photo style) now lives in [`/brand`](../../brand/README.md). This folder keeps the original supplied logo files and the operations app icons.
+
 | File | Use |
 |---|---|
 | `nestwell-logo.png` | Full wordmark, transparent background. Use on light backgrounds (home, login). |

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="巣 (su), Japanese for nest">
+  <g transform="rotate(-3 50 50)">
+    <rect x="6" y="6" width="88" height="88" rx="9" fill="#c8553a"/>
+    <rect x="12" y="12" width="76" height="76" rx="5" fill="none" stroke="#fbf3ea" stroke-opacity=".85" stroke-width="2.6"/>
+    <text x="50" y="52" text-anchor="middle" dominant-baseline="central" font-family="Hiragino Mincho ProN, Yu Mincho, Noto Serif JP, Noto Serif CJK JP, serif" font-weight="700" font-size="58" fill="#fbf3ea">巣</text>
+  </g>
+</svg>

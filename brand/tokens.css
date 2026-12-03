@@ -1,0 +1,35 @@
+/* Nestwell Stays brand tokens. Source of truth: website/src/app/globals.css */
+:root {
+  /* Neutrals: washi paper and sumi ink */
+  --paper: #f4eee3;        /* page background */
+  --paper-2: #ebe3d3;      /* alternate section background */
+  --card: #fbf8f2;         /* cards, form fields */
+  --ink: #1f2b29;          /* headlines, body text */
+  --ink-soft: #4d5955;     /* secondary text */
+  --muted: #7a7f77;        /* captions, small labels (large text only) */
+  --line: #d9cfbd;         /* rules, borders */
+
+  /* Oregon greens */
+  --forest: #2f4e3d;       /* brand primary */
+  --forest-deep: #233b2e;  /* footer, dark bands */
+  --sage: #9fb98a;         /* pine-island green */
+  --sage-soft: #dfe7d3;    /* light green wash */
+
+  /* Accents */
+  --persimmon: #c8553a;    /* buttons, hanko seal, flicker red */
+  --persimmon-wash: #efa98d;
+  --persimmon-soft: #f6dccf;
+  --indigo: #4b6182;       /* insurance housing, wave pattern */
+  --indigo-soft: #dfe4ec;
+  --mist: #d5dde3;         /* Pacific mist */
+  --copper: #b87333;       /* nest mark */
+  --gold: #e0b33a;         /* small highlights only */
+
+  /* Type */
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  /* Shape */
+  --radius: 6px;
+  --shadow: 0 1px 0 rgba(31, 43, 41, 0.04), 0 12px 32px -18px rgba(31, 43, 41, 0.35);
+}

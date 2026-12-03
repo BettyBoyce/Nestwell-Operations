@@ -10,7 +10,7 @@ The operations hub for [Nestwell Stays LLC](https://www.staynestwell.com), a fam
 | **[SOP: how to use the app & troubleshooting](docs/SOP.md)** | Everyone: crew, parents and the administrator |
 | [Setup guide](docs/SETUP.md) | Setting up Supabase and Vercel from scratch |
 | [Crew position descriptions](docs/positions/README.md) | Official roles for each crew member |
-| [Brand kit](public/brand/README.md) | Logo files, colors and fonts |
+| **[Brand kit](brand/README.md)** | Logos, colors, fonts, artwork, voice and photo style ([visual guide](brand/guide.html)) |
 | [Roadmap](docs/ROADMAP.md) | What's built and what's next |
 
 ## Products

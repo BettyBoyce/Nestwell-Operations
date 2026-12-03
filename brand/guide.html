@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nestwell Brand Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font-sans);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--font-serif);font-weight:400;line-height:1.08;margin:0 0 .4em}h1{font-size:clamp(2.6rem,6vw,4.4rem)}h2{font-size:clamp(1.8rem,3.4vw,2.6rem)}
+.eyebrow{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--copper);font-weight:700;margin:0 0 10px}
+header{background:var(--forest);color:var(--paper);padding:64px 0 56px;position:relative;overflow:hidden}header .eyebrow{color:var(--persimmon-wash)}
+header p.lede{max-width:36em;color:var(--sage-soft);font-size:1.15rem}header img.bird{position:absolute;right:4%;bottom:-6px;width:min(260px,30%);opacity:.95}
+header .hanko{width:46px;margin-top:20px}
+section{padding:64px 0;border-bottom:1px solid var(--line)}section:nth-child(even){background:var(--paper-2)}
+.lede{max-width:40em;color:var(--ink-soft)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));margin-top:28px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+figcaption{padding:14px 16px;display:grid;gap:2px;font-size:.9rem}figcaption span{color:var(--ink-soft)}figcaption a{color:var(--persimmon);font-weight:700;font-size:.8rem;letter-spacing:.08em;text-decoration:none;margin-top:4px}
+.logo__box{height:170px;display:grid;place-items:center;padding:20px;background:var(--paper)}.logo__box img{max-width:100%;max-height:120px}
+.art__box{height:190px;display:grid;place-items:center;overflow:hidden;background:var(--paper)}.art__box img{max-width:90%;max-height:170px}
+.sws{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-top:28px}
+.sw{display:grid;gap:1px;font-size:.85rem}.chip{height:84px;border-radius:var(--radius);border:1px solid rgba(31,43,41,.12);margin-bottom:8px}.sw code{font-size:.8rem;color:var(--ink-soft)}.sw span{color:var(--muted)}
+.type{display:grid;gap:22px;grid-template-columns:1fr 1fr;margin-top:28px}.type>div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.serif{font-family:var(--font-serif);font-size:3rem;line-height:1.05}.sans{font-size:1.5rem;font-weight:500}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.card h3{font-size:1.4rem}ul{padding-left:1.1em;margin:.4em 0}li{margin:.25em 0}
+.do h3{color:var(--forest)}.dont h3{color:var(--persimmon)}
+.aud{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.aud div{border-radius:var(--radius);padding:22px;color:var(--paper)}.aud b{display:block;font-family:var(--font-serif);font-weight:400;font-size:1.5rem}
+.birds{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.birds span{background:var(--sage-soft);border-radius:999px;padding:6px 14px;font-size:.9rem}.birds span.used{background:var(--forest);color:var(--paper)}
+footer{padding:40px 0;color:var(--ink-soft);font-size:.9rem}
+@media (max-width:760px){.type,.cols,.aud{grid-template-columns:1fr}header img.bird{display:none}}
+</style></head><body>
+<header><div class="wrap">
+<p class="eyebrow">Brand kit</p><h1>Nestwell Stays</h1>
+<p class="lede">Furnished month-to-month homes in Salem, Oregon. Oregon nature, Japanese craft and mid-century warmth: calm, crafted, and a bird theme handled lightly.</p>
+<img class="hanko" src="artwork/hanko.svg" alt="">
+</div><img class="bird" src="artwork/flicker.svg" alt=""></header>
+
+<section><div class="wrap"><p class="eyebrow">01 · Logo</p><h2>Logo files</h2>
+<p class="lede">Use the horizontal logo by default. Leave clear space of at least half the nest's height around it. The nest is always copper with cream strands; never recolor, stretch or outline it.</p>
+<div class="grid"><figure class="logo"><div class="logo__box"><img src="logos/logo-horizontal.png" alt="Horizontal"></div><figcaption><b>Horizontal</b><span>Default, on light backgrounds</span><a href="logos/logo-horizontal.png" download>PNG</a></figcaption></figure><figure class="logo"><div class="logo__box"><img src="logos/logo-horizontal-reversed.png" alt="Reversed"></div><figcaption><b>Reversed</b><span>On green or dark</span><a href="logos/logo-horizontal-reversed.png" download>PNG</a></figcaption></figure><figure class="logo"><div class="logo__box"><img src="logos/logo-stacked.png" alt="Stacked"></div><figcaption><b>Stacked</b><span>Square spaces, signs</span><a href="logos/logo-stacked.png" download>PNG</a></figcaption></figure><figure class="logo"><div class="logo__box"><img src="logos/wordmark.png" alt="Wordmark"></div><figcaption><b>Wordmark</b><span>When the nest is nearby</span><a href="logos/wordmark.png" download>PNG</a></figcaption></figure><figure class="logo"><div class="logo__box"><img src="logos/nest-mark-512.png" alt="Nest mark"></div><figcaption><b>Nest mark</b><span>Avatars, icons, stickers</span><a href="logos/nest-mark-512.png" download>PNG</a></figcaption></figure><figure class="logo"><div class="logo__box"><img src="logos/hanko-512.png" alt="Hanko seal"></div><figcaption><b>Hanko seal</b><span>Sign-off stamp</span><a href="logos/hanko-512.png" download>PNG</a></figcaption></figure></div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">02 · Color</p><h2>Palette</h2>
+<p class="lede">Forest green leads, persimmon is the action color (use it sparingly), and warm paper replaces white. Text is ink, never pure black.</p>
+<div class="sws"><div class="sw"><div class="chip" style="background:#f4eee3"></div><b>Paper</b><code>#F4EEE3</code><span>Page background</span></div><div class="sw"><div class="chip" style="background:#ebe3d3"></div><b>Paper 2</b><code>#EBE3D3</code><span>Alt sections</span></div><div class="sw"><div class="chip" style="background:#fbf8f2"></div><b>Card</b><code>#FBF8F2</code><span>Cards, fields</span></div><div class="sw"><div class="chip" style="background:#1f2b29"></div><b>Ink</b><code>#1F2B29</code><span>Text</span></div><div class="sw"><div class="chip" style="background:#4d5955"></div><b>Ink Soft</b><code>#4D5955</code><span>Secondary text</span></div><div class="sw"><div class="chip" style="background:#7a7f77"></div><b>Muted</b><code>#7A7F77</code><span>Large labels</span></div><div class="sw"><div class="chip" style="background:#d9cfbd"></div><b>Line</b><code>#D9CFBD</code><span>Rules, borders</span></div><div class="sw"><div class="chip" style="background:#2f4e3d"></div><b>Forest</b><code>#2F4E3D</code><span>Primary</span></div><div class="sw"><div class="chip" style="background:#233b2e"></div><b>Forest Deep</b><code>#233B2E</code><span>Footer, dark bands</span></div><div class="sw"><div class="chip" style="background:#9fb98a"></div><b>Sage</b><code>#9FB98A</code><span>Pine islands</span></div><div class="sw"><div class="chip" style="background:#dfe7d3"></div><b>Sage Soft</b><code>#DFE7D3</code><span>Green wash</span></div><div class="sw"><div class="chip" style="background:#c8553a"></div><b>Persimmon</b><code>#C8553A</code><span>Buttons, seal, flicker red</span></div><div class="sw"><div class="chip" style="background:#efa98d"></div><b>Persimmon Wash</b><code>#EFA98D</code><span>Wing wash</span></div><div class="sw"><div class="chip" style="background:#f6dccf"></div><b>Persimmon Soft</b><code>#F6DCCF</code><span>Warm wash</span></div><div class="sw"><div class="chip" style="background:#4b6182"></div><b>Indigo</b><code>#4B6182</code><span>Insurance housing, waves</span></div><div class="sw"><div class="chip" style="background:#dfe4ec"></div><b>Indigo Soft</b><code>#DFE4EC</code><span>Blue wash</span></div><div class="sw"><div class="chip" style="background:#d5dde3"></div><b>Mist</b><code>#D5DDE3</code><span>Pacific mist</span></div><div class="sw"><div class="chip" style="background:#b87333"></div><b>Copper</b><code>#B87333</code><span>Nest mark only</span></div><div class="sw"><div class="chip" style="background:#e0b33a"></div><b>Gold</b><code>#E0B33A</code><span>Tiny highlights</span></div></div>
+<h3 style="margin-top:40px;font-size:1.5rem">Audience colors</h3>
+<div class="aud"><div style="background:var(--indigo)"><small>Displaced from home?</small><b>Insurance housing</b></div><div style="background:var(--forest)"><small>Moving to Salem?</small><b>Relocating</b></div><div style="background:var(--persimmon)"><small>On assignment?</small><b>Healthcare &amp; corporate</b></div></div>
+</div></section>
+
+<section><div class="wrap"><p class="eyebrow">03 · Typography</p><h2>Two typefaces</h2>
+<div class="type"><div><p class="eyebrow">Headlines · DM Serif Display</p><div class="serif">Bring a suitcase. Everything else is here.</div></div>
+<div><p class="eyebrow">Body · DM Sans</p><div class="sans">Fully furnished, fully stocked homes in Salem, Oregon.</div><p style="color:var(--ink-soft)">Body text at 17px with relaxed line height. Small uppercase labels with wide letter spacing, in copper or muted grey.</p></div></div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">04 · Artwork</p><h2>Motifs</h2>
+<p class="lede">One motif per piece, kept quiet behind photos and text. The flicker is our only bird illustration.</p>
+<div class="grid"><figure class="art"><div class="art__box"><img src="artwork/flicker.svg" alt="Northern flicker"></div><figcaption><b>Northern flicker</b><span>Signature bird. Home hero, contact, 404.</span><a href="artwork/flicker.svg" download>SVG</a></figcaption></figure><figure class="art"><div class="art__box"><img src="artwork/nest-mark.svg" alt="Nest mark"></div><figcaption><b>Nest mark</b><span>The logo symbol. Always copper.</span><a href="artwork/nest-mark.svg" download>SVG</a></figcaption></figure><figure class="art"><div class="art__box"><img src="artwork/hanko.svg" alt="Hanko 巣"></div><figcaption><b>Hanko 巣</b><span>“Nest” in Japanese. One per page.</span><a href="artwork/hanko.svg" download>SVG</a></figcaption></figure><figure class="art"><div class="art__box"><img src="artwork/seigaiha.svg" alt="Seigaiha"></div><figcaption><b>Seigaiha</b><span>Calm waves. Insurance housing.</span><a href="artwork/seigaiha.svg" download>SVG</a></figcaption></figure><figure class="art"><div class="art__box"><img src="artwork/pine-islands.svg" alt="Pine islands"></div><figcaption><b>Pine islands</b><span>Woodblock pines. “Who we house”.</span><a href="artwork/pine-islands.svg" download>SVG</a></figcaption></figure><figure class="art"><div class="art__box"><img src="artwork/bamboo-mist.svg" alt="Bamboo mist"></div><figcaption><b>Bamboo mist</b><span>Ink stalks, persimmon wash. Hero.</span><a href="artwork/bamboo-mist.svg" download>SVG</a></figcaption></figure><figure class="art"><div class="art__box"><img src="artwork/spiral-clouds.svg" alt="Spiral clouds"></div><figcaption><b>Spiral clouds</b><span>Decorative covers.</span><a href="artwork/spiral-clouds.svg" download>SVG</a></figcaption></figure></div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">05 · Voice</p><h2>How we sound</h2>
+<div class="cols"><div class="card do"><h3>We are</h3><ul><li>Warm, plain-spoken, reassuring</li><li>Specific: “dishes, linens and a coffee maker are already here”</li><li>Local: “a real person in Salem”</li><li>Calm for people in a hard week</li></ul></div>
+<div class="card dont"><h3>We are not</h3><ul><li>Salesy or hyped, no exclamation marks</li><li>Vague: “luxury amenities”</li><li>Corporate: “our team of hospitality experts”</li><li>Pressuring: “book now before it’s gone!”</li></ul></div></div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">06 · Photography</p><h2>Real homes, warm light</h2>
+<div class="cols"><div class="card do"><h3>Do</h3><ul><li>Natural light, lamps on, curtains open</li><li>Show what’s included: stocked cabinets, linens, laundry</li><li>Mix wide rooms with close details</li><li>Lead with the best living room or kitchen shot</li></ul></div>
+<div class="card dont"><h3>Avoid</h3><ul><li>Heavy filters and fisheye lenses</li><li>People’s faces and personal items</li><li>Clutter or dark, flash-lit rooms</li></ul></div></div></div></section>
+
+<section><div class="wrap"><p class="eyebrow">07 · Naming</p><h2>Every home is a Northwest bird</h2>
+<p class="lede">Big houses take the bird’s name; a smaller sibling adds “Nest” or “Perch”.</p>
+<div class="birds"><span class="used">The Flicker</span><span class="used">The Flicker Nest</span><span class="used">Piper’s Perch</span><span class="used">The Meadowlark</span><span>The Junco</span><span>The Towhee</span><span>The Varied Thrush</span><span>The Chickadee</span><span>The Wren</span><span>The Kingfisher</span><span>The Tanager</span><span>The Goldfinch</span><span>The Heron</span><span>The Steller’s Jay</span><span>The Waxwing</span></div>
+</div></section>
+<footer><div class="wrap">Full written guide: <code>brand/README.md</code>. Source of truth: the website’s <code>globals.css</code> and <code>Art.tsx</code>.</div></footer>
+</body></html>
