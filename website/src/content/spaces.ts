@@ -29,6 +29,8 @@ export type Space = {
   sqft?: number;
   deposit?: number;
   utilities?: string;
+  /** Small print under the facts, e.g. a utility cap. */
+  utilitiesNote?: string;
   /** Bed layout, one line per bedroom. */
   rooms?: string[];
   /** This home's Furnished Finder listing. */
@@ -45,6 +47,7 @@ const P = (slug: string, file: string, alt: string, w = 1333): Photo => ({ src: 
 const f = "the-flicker";
 const o = "the-flicker-nest";
 const pp = "pipers-perch";
+const ml = "the-meadowlark";
 
 export const spaces: Space[] = [
   {
@@ -233,6 +236,71 @@ export const spaces: Space[] = [
       P(pp, "bedroom-door", "Looking through the door into the bedroom"),
       P(pp, "laundry", "Washer and dryer behind linen curtains in the bedroom, with an iron and hangers"),
       P(pp, "bathroom", "Bathroom with a walnut vanity, black fixtures and a sage shower curtain"),
+    ],
+  },
+  {
+    slug: ml,
+    name: "The Meadowlark",
+    neighborhood: "Pringle Creek",
+    kind: "House",
+    bedrooms: 3,
+    bathrooms: 2.5,
+    sleeps: 6,
+    sqft: 1340,
+    monthlyFrom: 4150,
+    deposit: 500,
+    utilities: "Included",
+    available: "Available now",
+    summary:
+      "A sunny 3-bedroom, 2.5-bath corner-lot house in Pringle Creek, wrapped in native gardens and a little lavender field, next to the community garden and its beehives. Utilities included.",
+    description: [
+      "Named for Oregon’s state bird, The Meadowlark is all honey and mustard yellow, moss green and warm wood. The open living room has an electric fireplace with a smart TV above it, a deep velvet sofa, a pair of mid-century green armchairs by the windows, and a live-edge built-in desk for working from home.",
+      "The kitchen has an island with seating for two, stainless appliances, a dishwasher, a large pantry and everything you need to cook: stainless pots and pans, knives, a coffee maker and a mug tree of bee mugs. A half bath is just off the kitchen.",
+      "Upstairs are three bedrooms, each with a queen bed, nightstands and room-darkening shades. The owner’s suite has extra closet space and its own bathroom, and the stacked washer and dryer are right on the landing.",
+      "Outside, the front patio sits among the flowers, made for morning coffee or an evening glass of wine. Next door is the community garden with its beehives, and Pringle Creek’s trails, gardens and community hall are all a short walk away.",
+    ],
+    highlights: [
+      "3 queen bedrooms",
+      "Owner’s suite with private bath",
+      "2.5 baths",
+      "1,340 sq ft corner lot",
+      "Utilities, WiFi & streaming included",
+      "Full kitchen, island & large pantry",
+      "Washer & dryer",
+      "Electric fireplace",
+      "Built-in desk",
+      "Heating & air conditioning",
+      "Front patio + native gardens",
+      "Housekeeping available",
+    ],
+    nearby: [
+      "Community garden & beehives next door",
+      "Pringle Creek trails & community hall",
+      "Prismatic Coffee nearby",
+      "~10 min to downtown Salem",
+      "Under 10 min to Salem Hospital",
+    ],
+    utilitiesNote: "Electricity is included up to $200 a month.",
+    rooms: ["Owner’s suite: queen + private bath", "Bedroom 2: queen", "Bedroom 3: queen"],
+    petsConsidered: false,
+    furnishedFinder: "https://www.furnishedfinder.com/property/539588_1",
+    art: "spiral",
+    photos: [
+      L(ml, "fireplace", "Living room with an electric fireplace, TV above, green mid-century armchairs and a teal coffee table"),
+      L(ml, "sofa-kitchen", "Velvet sofa with mustard pillows and an orange throw, looking toward the kitchen island"),
+      P(ml, "living-from-kitchen", "View from the kitchen island across the living room to the fireplace and armchairs", 1244),
+      L(ml, "kitchen-island", "Kitchen with a white quartz island, swirl-print stools, dark cabinets and stainless fridge"),
+      L(ml, "kitchen-sink", "Kitchen counter with a coffee maker, wooden canisters and a stainless range"),
+      L(ml, "bee-mugs", "Mug tree of bee mugs beside the coffee maker"),
+      L(ml, "cookware", "Cabinet stocked with stainless pots and pans"),
+      P(ml, "reading-chairs", "Green mid-century armchair with an embroidered pillow beside the window"),
+      L(ml, "good-vibes-bed", "Queen bed with a rattan arched headboard, sage linens and a good vibes pillow"),
+      L(ml, "mustard-bedroom", "Bedroom with a black iron bed, mustard duvet and a pressed-flower print"),
+      L(ml, "rust-bedroom", "Bedroom with a rust duvet, metal bed frame and mid-century nightstand"),
+      P(ml, "bath-vanity", "Bathroom vanity with a large mirror and walk-in shower"),
+      P(ml, "floral-bath", "Bathroom with a bold floral shower curtain and green rugs"),
+      P(ml, "powder-room", "Half bath sink with a pitcher of red flowers and ferns"),
+      L(ml, "laundry", "Stacked washer and dryer on the upstairs landing"),
     ],
   },
 ];

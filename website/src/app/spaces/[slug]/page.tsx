@@ -36,7 +36,7 @@ export default async function SpacePage({ params }: Props) {
     description: s.summary,
     url: `${site.url}/spaces/${s.slug}`,
     numberOfRooms: s.bedrooms,
-    numberOfBathroomsTotal: s.bathrooms,
+    numberOfBathroomsTotal: Math.ceil(s.bathrooms),
     occupancy: { "@type": "QuantitativeValue", maxValue: s.sleeps },
     petsAllowed: s.petsConsidered,
     ...(s.sqft && { floorSize: { "@type": "QuantitativeValue", value: s.sqft, unitCode: "FTK" } }),
@@ -97,6 +97,7 @@ export default async function SpacePage({ params }: Props) {
                   <dd>{s.petsConsidered ? "Case by case" : "Not in this home"}</dd>
                 </div>
               </dl>
+              {s.utilitiesNote && <p className="facts-note">{s.utilitiesNote}</p>}
               <div className="btn-row">
                 <Link href={`/contact?space=${s.slug}`} className="btn">
                   Ask about {s.name}
