@@ -38,6 +38,8 @@ export type Space = {
   photos: Photo[];
   /** Which illustrated cover to use when there are no photos yet. */
   art: "pine" | "bamboo" | "wave" | "spiral";
+  /** The ink-and-wash bird drawn beside the home's name. */
+  bird?: "flicker" | "flicker-nest" | "sandpiper" | "meadowlark";
   sample?: boolean;
 };
 
@@ -52,6 +54,7 @@ const ml = "the-meadowlark";
 export const spaces: Space[] = [
   {
     slug: f,
+    bird: "flicker",
     name: "The Flicker",
     neighborhood: "Pringle Creek",
     kind: "House",
@@ -117,6 +120,7 @@ export const spaces: Space[] = [
   },
   {
     slug: o,
+    bird: "flicker-nest",
     name: "The Flicker Nest",
     neighborhood: "Pringle Creek",
     kind: "Guest cottage",
@@ -183,6 +187,7 @@ export const spaces: Space[] = [
   },
   {
     slug: pp,
+    bird: "sandpiper",
     name: "Piper’s Perch",
     neighborhood: "South Salem",
     kind: "Cottage",
@@ -240,6 +245,7 @@ export const spaces: Space[] = [
   },
   {
     slug: ml,
+    bird: "meadowlark",
     name: "The Meadowlark",
     neighborhood: "Pringle Creek",
     kind: "House",

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { bedsLabel, type Space } from "@/content/spaces";
-import { SpaceArt } from "./Art";
+import { SpaceArt, SpaceBird } from "./Art";
 
 export function SpaceCover({ space, priority, seed = 1 }: { space: Space; priority?: boolean; seed?: number }) {
   if (space.photos[0]) {
@@ -31,7 +31,10 @@ export function SpaceCard({ space, index = 0, wide }: { space: Space; index?: nu
         <p className="eyebrow">
           {space.neighborhood} · {space.kind}
         </p>
-        <h3>{space.name}</h3>
+        <div className="space-card__title">
+          <h3>{space.name}</h3>
+          {space.bird && <SpaceBird bird={space.bird} />}
+        </div>
         <p className="space-card__meta">{bedsLabel(space)}</p>
         <p className="space-card__summary">{space.summary}</p>
         <p className="space-card__foot">

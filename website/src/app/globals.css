@@ -1526,3 +1526,83 @@ p {
   .pines-bg__top { display: none; }
   .pines-bg__bottom { width: 260%; left: -60%; }
 }
+
+/* ------------------------------------------------------------------ */
+/* Each home's bird, beside its name. Still on cards, alive on its page */
+/* ------------------------------------------------------------------ */
+.space-card__title,
+.space-hero__title {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.space-card__title { margin-bottom: 0.2em; }
+.space-card__title h3 { margin: 0 0 0.15em; }
+.space-hero__title { margin-bottom: 0.5rem; }
+.space-hero__title h1 { margin: 0; }
+.space-bird {
+  position: relative;
+  flex: none;
+  aspect-ratio: 200 / 230;
+  pointer-events: none;
+}
+.space-bird > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.space-bird .nesting { position: absolute; inset: 0; }
+.space-card__title .space-bird { width: 66px; margin: -24px -6px 0 0; }
+.space-hero__title .space-bird { width: clamp(84px, 9vw, 124px); margin: -30px 0 0; }
+.space-bird--still,
+.space-bird--still * { animation: none !important; }
+.space-bird__body,
+.space-bird__jaw { transform-box: view-box; }
+.space-bird--flicker .space-bird__body { transform-origin: 98px 200px; }
+.space-bird--sandpiper .space-bird__body { transform-origin: 116px 144px; }
+.space-bird--meadowlark .space-bird__body { transform-origin: 122px 170px; }
+.space-bird__jaw { transform-origin: 161px 71px; transform: rotate(-10deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .space-bird--live:not(.space-bird--flicker-nest) > svg { animation: bird-arrive 0.9s ease-out both; }
+  .space-bird--live.space-bird--flicker .space-bird__body { animation: bird-peck 6s ease-in-out 1.4s infinite; }
+  .space-bird--live.space-bird--sandpiper .space-bird__body { animation: bird-teeter 4.5s ease-in-out 0.8s infinite; }
+  .space-bird--live.space-bird--meadowlark .space-bird__body { animation: bird-sing 7s ease-in-out 1s infinite; }
+  .space-bird--live.space-bird--meadowlark .space-bird__jaw { animation: bird-jaw 7s linear 1s infinite; }
+}
+@keyframes bird-arrive {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+/* flicker: a look around, then two pecks at the branch */
+@keyframes bird-peck {
+  0%, 100% { transform: none; }
+  10%, 22% { transform: rotate(-4deg); }
+  30%, 56% { transform: none; }
+  61% { transform: rotate(13deg); }
+  65% { transform: rotate(1deg); }
+  69% { transform: rotate(13deg); }
+  74% { transform: none; }
+}
+/* sandpiper: the quick tail-bob teeter they're known for */
+@keyframes bird-teeter {
+  0%, 46%, 100% { transform: none; }
+  50% { transform: rotate(6deg); }
+  54% { transform: rotate(-1deg); }
+  58% { transform: rotate(6deg); }
+  62% { transform: rotate(-1deg); }
+  66% { transform: rotate(5deg); }
+  72% { transform: none; }
+}
+/* meadowlark: tips its head back and sings */
+@keyframes bird-sing {
+  0%, 44%, 100% { transform: none; }
+  50%, 84% { transform: rotate(-6deg); }
+  90% { transform: none; }
+}
+@keyframes bird-jaw {
+  0%, 51%, 100% { transform: rotate(-10deg); }
+  54% { transform: rotate(8deg); }
+  58% { transform: rotate(-6deg); }
+  62% { transform: rotate(8deg); }
+  66% { transform: rotate(-6deg); }
+  70% { transform: rotate(10deg); }
+  78% { transform: rotate(-4deg); }
+  82% { transform: rotate(-10deg); }
+}

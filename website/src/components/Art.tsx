@@ -200,6 +200,181 @@ export function NestingFlicker({ className }: { className?: string }) {
 }
 
 /* ------------------------------------------------------------------ */
+/* One bird per home, drawn beside its name. Same ink-over-wash style  */
+/* as the flicker. Still on cards; `live` adds a little motion on the  */
+/* home's own page (CSS only, skipped for reduced motion).             */
+/* ------------------------------------------------------------------ */
+
+/** Spotted sandpiper on a shore stone (Piper's Perch). It teeters its tail, as they do. */
+function SandpiperBird() {
+  const r = rng(23);
+  const spots = Array.from({ length: 22 }, () => {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r());
+    return { x: 141 + Math.cos(a) * d * 12, y: 121 + Math.sin(a) * d * 17, rr: 1.3 + r() * 1 };
+  });
+  const body =
+    "M140 72 C 152 68, 164 76, 164 86 C 162 96, 156 100, 152 104 C 156 116, 152 132, 136 140 C 116 148, 92 142, 76 132 L 46 125 L 49 116 C 70 110, 92 96, 112 92 C 120 82, 128 74, 140 72";
+  return (
+    <>
+      {/* shore stone and a ripple of water */}
+      <path filter="url(#wash)" d="M64 201 C 70 186, 96 180, 120 181 C 142 182, 160 190, 168 201 Z" fill="#9a9488" opacity=".5" />
+      <g fill="none" stroke="var(--ink)" strokeLinecap="round" filter="url(#inky)">
+        <path d="M64 201 C 70 186, 96 180, 120 181 C 142 182, 160 190, 168 201" strokeWidth="2" />
+        <path d="M8 214 C 28 208, 48 208, 68 214 S 108 220, 128 214 S 168 208, 192 214" stroke="var(--indigo)" strokeWidth="1.6" opacity=".8" />
+        <path d="M40 224 C 56 219, 72 219, 88 224 S 120 229, 136 224" stroke="var(--indigo)" strokeWidth="1.1" opacity=".55" />
+        {/* legs */}
+        <path d="M110 144 L 108 183 M 108 183 L 98 186 M 108 183 L 118 185 M 122 143 L 128 182 M 128 182 L 120 185 M 128 182 L 138 184" strokeWidth="1.4" />
+      </g>
+      <g className="space-bird__body">
+        <g filter="url(#wash)">
+          <path d={body + " Z"} fill="#a9967c" opacity=".45" />
+          <path d="M112 92 C 92 96, 68 110, 49 116 L 47 122 C 72 122, 100 118, 128 100 C 132 90, 136 80, 140 74 C 128 76, 120 84, 112 92 Z" fill="#7d6a52" opacity=".6" />
+          <ellipse cx="141" cy="120" rx="15" ry="22" fill="#f6efe2" opacity=".95" />
+        </g>
+        <g fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" filter="url(#inky)">
+          <path d={body} strokeWidth="2" />
+          <path d={body} strokeWidth="1" opacity=".5" transform="translate(1.4 -1) rotate(.6 100 100)" />
+          {/* folded wing with scalloped edges */}
+          <path d="M126 90 C 110 100, 88 112, 64 122" strokeWidth="1.6" />
+          <path d="M114 98 l 6 5 M 104 103 l 6 5 M 94 108 l 6 5 M 84 113 l 6 5 M 74 117 l 5 4" strokeWidth="1.2" opacity=".7" />
+          {/* dark line through the eye */}
+          <path d="M162 85 L 138 80" strokeWidth="1.6" opacity=".7" />
+        </g>
+        {/* pale brow */}
+        <path d="M139 75 C 146 74, 154 75, 160 78" stroke="#f6efe2" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+        {/* straight bill: orange at the base, dark at the tip */}
+        <path d="M163 84 L 196 90 L 163 90 Z" fill="#d98a4a" />
+        <path d="M181 87 L 196 90 L 181 90 Z" fill="var(--ink)" />
+        <path d="M163 84 L 196 90 L 163 90" stroke="var(--ink)" strokeWidth="1.2" strokeLinejoin="round" fill="none" />
+        <g fill="var(--ink)" opacity=".85">
+          {spots.map((d, i) => (
+            <circle key={i} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.rr.toFixed(1)} />
+          ))}
+        </g>
+        <circle cx="151" cy="82" r="3.6" fill="#f6efe2" />
+        <circle cx="151" cy="82" r="2.3" fill="var(--ink)" />
+      </g>
+    </>
+  );
+}
+
+/** Western meadowlark singing from a fence post (The Meadowlark): Oregon's state bird. */
+function MeadowlarkBird() {
+  const r = rng(57);
+  const streaks = Array.from({ length: 16 }, () => {
+    const x = 90 + r() * 34;
+    const y = 96 + r() * 50 + (124 - x) * 0.4;
+    return `M${x.toFixed(0)} ${y.toFixed(0)} l ${(-5 - r() * 3).toFixed(1)} ${(3 + r() * 2).toFixed(1)}`;
+  });
+  const flank = Array.from({ length: 9 }, () => {
+    const x = 120 + r() * 18;
+    const y = 128 + r() * 22;
+    return `M${x.toFixed(0)} ${y.toFixed(0)} l -3 4`;
+  });
+  const body =
+    "M138 58 C 150 52, 162 58, 164 68 C 160 76, 160 80, 158 86 C 166 104, 164 130, 146 148 C 130 162, 104 164, 92 156 L 62 176 L 58 166 L 86 146 C 82 120, 96 92, 116 78 C 122 66, 128 60, 138 58";
+  return (
+    <>
+      {/* weathered fence post */}
+      <path filter="url(#wash)" d="M100 184 L 152 184 L 150 230 L 102 230 Z" fill="#8a6a48" opacity=".45" />
+      <g fill="none" stroke="var(--ink)" strokeLinecap="round" filter="url(#inky)">
+        <path d="M95 184 L 157 183" strokeWidth="2.2" />
+        <path d="M102 186 L 104 230 M 150 186 L 148 230" strokeWidth="1.8" />
+        <path d="M116 194 C 120 204, 115 214, 119 228 M 134 191 L 132 226" strokeWidth="1" opacity=".5" />
+        <path d="M2 206 L 100 204 M 152 203 L 198 201" strokeWidth="1.3" opacity=".55" />
+        {/* legs */}
+        <path d="M116 158 L 114 183 M 114 183 L 104 186 M 114 183 L 124 185 M 130 157 L 134 182 M 134 182 L 126 185 M 134 182 L 144 184" strokeWidth="1.5" />
+      </g>
+      <g className="space-bird__body">
+        <g filter="url(#wash)">
+          <path d={body + " Z"} fill="#a88a6a" opacity=".42" />
+          <path d="M86 146 C 82 120, 96 92, 116 78 C 122 70, 128 63, 136 60 C 126 80, 120 110, 122 150 C 110 158, 96 158, 86 146 Z" fill="#8c6b4c" opacity=".55" />
+          {/* lemon-yellow throat and breast */}
+          <path d="M159 70 C 168 92, 166 124, 147 146 C 136 136, 131 110, 139 86 C 144 78, 151 72, 159 70 Z" fill="var(--gold)" opacity=".95" />
+          <path d="M84 150 L 60 170 L 63 175 L 92 156 Z" fill="var(--ink)" opacity=".6" />
+        </g>
+        <g fill="none" stroke="var(--ink)" strokeLinecap="round" strokeLinejoin="round" filter="url(#inky)">
+          <path d={body} strokeWidth="2" />
+          <path d={body} strokeWidth="1" opacity=".5" transform="translate(1.4 -1) rotate(.6 100 100)" />
+          {/* striped crown and eye line */}
+          <path d="M126 66 C 134 57, 150 54, 161 61" strokeWidth="3.4" opacity=".75" />
+          <path d="M140 70 L 157 69" strokeWidth="1.6" opacity=".75" />
+          {/* folded wing, barred */}
+          <path d="M120 82 C 104 100, 96 124, 98 150" strokeWidth="1.5" />
+          {streaks.map((d) => (
+            <path key={d} d={d} strokeWidth="1.3" opacity=".7" />
+          ))}
+          {flank.map((d) => (
+            <path key={d} d={d} strokeWidth="1.2" opacity=".6" />
+          ))}
+          {/* the black "V" across the chest */}
+          <path d="M139 96 C 144 103, 148 109, 151 115 C 154 107, 158 100, 163 93" strokeWidth="4.2" />
+        </g>
+        <path d="M132 61 C 140 57, 150 57, 158 61" stroke="#efdcbc" strokeWidth="1.2" strokeLinecap="round" fill="none" />
+        <path d="M152 63 L 160 64" stroke="var(--gold)" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M66 172 L 88 156" stroke="#f6efe2" strokeWidth="1.6" strokeLinecap="round" />
+        {/* long, pointed bill, open in song */}
+        <g className="space-bird__jaw">
+          <path d="M162 70 L 188 66 L 159 76 Z" fill="#c9c2b6" stroke="var(--ink)" strokeWidth="1.2" strokeLinejoin="round" />
+        </g>
+        <path d="M160 62 L 195 56 L 162 70 Z" fill="#c9c2b6" stroke="var(--ink)" strokeWidth="1.3" strokeLinejoin="round" />
+        <circle cx="149" cy="66" r="2.5" fill="var(--ink)" />
+      </g>
+    </>
+  );
+}
+
+/** Northern flicker on a branch, pecking now and then (The Flicker). */
+function PerchedFlicker() {
+  return (
+    <>
+      <g stroke="var(--ink)" strokeLinecap="round" fill="none" filter="url(#inky)">
+        <path d="M4 203 L 196 199" strokeWidth="2.2" />
+        <path d="M18 209 L 150 206" strokeWidth="1.2" opacity=".7" />
+        <path d="M100 190 L 96 201 M 96 201 L 84 205 M 96 201 L 108 204" strokeWidth="1.5" />
+      </g>
+      <g className="space-bird__body">
+        <g transform="translate(0 14)">
+          <FlickerBird />
+        </g>
+      </g>
+    </>
+  );
+}
+
+const BIRD_NAMES = {
+  flicker: "A northern flicker",
+  "flicker-nest": "A northern flicker in its nest",
+  sandpiper: "A spotted sandpiper",
+  meadowlark: "A western meadowlark singing",
+} as const;
+
+export type BirdKind = keyof typeof BIRD_NAMES;
+
+/** The bird for a home, shown beside its name. Still unless `live`. */
+export function SpaceBird({ bird, live, className }: { bird: BirdKind; live?: boolean; className?: string }) {
+  const cls = `space-bird space-bird--${bird} ${live ? "space-bird--live" : "space-bird--still"} ${className ?? ""}`;
+  // Decorative on cards (the card's link already names the home); labelled on the home's page.
+  const label = live ? { role: "img", "aria-label": BIRD_NAMES[bird] } : { "aria-hidden": true as const };
+  if (bird === "flicker-nest") {
+    return (
+      <div className={cls} {...label}>
+        <NestingFlicker />
+      </div>
+    );
+  }
+  return (
+    <div className={cls} {...label}>
+      <svg viewBox="0 0 200 230" aria-hidden="true">
+        <FlickerDefs />
+        {bird === "flicker" ? <PerchedFlicker /> : bird === "sandpiper" ? <SandpiperBird /> : <MeadowlarkBird />}
+      </svg>
+    </div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
 /* Hanko seal — 巣 (su), "nest"                                         */
 /* ------------------------------------------------------------------ */
 export function Hanko({ size = 54, className }: { size?: number; className?: string }) {
