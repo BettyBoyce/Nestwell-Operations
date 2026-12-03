@@ -51,7 +51,7 @@ export default function Home() {
       <section className="section section--tight">
         <div className="wrap mosaic">
           {[
-            ["a", "/photos/fireplace-living.jpg", "Living room with a deep orange sectional, live-edge coffee table and electric fireplace", "(max-width: 760px) 100vw, 45vw"],
+            ["a", "/photos/fireplace-living.jpg", "Living room with a deep orange sectional, river-resin coffee table, electric fireplace and sliding door to the patio", "(max-width: 760px) 100vw, 45vw"],
             ["b", "/photos/rattan-bedroom.jpg", "Bedroom with a rattan headboard, soft blue linens, an embroidered good vibes pillow and warm bedside lamps", "(max-width: 760px) 50vw, 25vw"],
             ["c", "/photos/bright-bathroom.jpg", "Bright bathroom with a capiz shell mobile in the window and a dark wood vanity", "(max-width: 760px) 50vw, 15vw"],
             ["d", "/photos/amber-glassware.jpg", "Kitchen cabinet stocked with amber glassware, wine glasses, bowls and plates", "(max-width: 760px) 50vw, 25vw"],
