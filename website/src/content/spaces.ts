@@ -44,6 +44,7 @@ const P = (slug: string, file: string, alt: string, w = 1333): Photo => ({ src: 
 
 const f = "the-flicker";
 const o = "the-flicker-nest";
+const pp = "pipers-perch";
 
 export const spaces: Space[] = [
   {
@@ -175,6 +176,63 @@ export const spaces: Space[] = [
       P(o, "stained-glass", "Stained glass suncatcher and two carved wooden birds on the windowsill"),
       L(o, "entry", "Entry with a round wood mirror and key hooks, looking toward the living room", 1354),
       P(o, "shower", "Shower with a yellow-and-white curtain"),
+    ],
+  },
+  {
+    slug: pp,
+    name: "Piper’s Perch",
+    neighborhood: "South Salem",
+    kind: "Cottage",
+    bedrooms: 1,
+    bathrooms: 1,
+    sleeps: 2,
+    sqft: 468,
+    monthlyFrom: 2175,
+    deposit: 500,
+    utilities: "Included",
+    available: "Available now",
+    summary:
+      "A warm, light-filled 468 sq ft cottage in a quiet Craftsman-style neighborhood in South Salem. One queen bedroom, full-size appliances, in-unit laundry and all utilities included.",
+    description: [
+      "Piper’s Perch is a newly built cottage with honey-toned wood, big windows and a palette of caramel, rust and forest green. The living room has a velvet sofa under a pair of textured abstract paintings, a corduroy swivel chair, a leather ottoman and a smart TV ready for your streaming accounts.",
+      "The kitchen is small but complete: full-size stainless range, fridge, microwave and dishwasher, terrazzo counters with a breakfast bar for two, and dishes, cookware and coffee gear waiting. The bedroom has a queen bed, room-darkening curtains and a washer and dryer tucked behind linen curtains, with an iron and hangers ready. Starter toiletries are in the bathroom.",
+      "Outside, it’s a quiet, tree-lined South Salem neighborhood. Parks and nature reserves are a short walk away, as is an award-winning coffee shop, with restaurants and groceries a few minutes further. I-5 is about 5 minutes off, and downtown, the Riverfront Carousel and Bush’s Pasture Park are an easy drive.",
+    ],
+    highlights: [
+      "Queen bed + room-darkening curtains",
+      "468 sq ft, newly built",
+      "Utilities & WiFi included",
+      "Full-size kitchen + dishwasher",
+      "In-unit washer & dryer",
+      "Heating & air conditioning",
+      "Smart TV",
+      "Starter toiletries",
+      "Pets considered (2 max)",
+      "Non-smoking",
+    ],
+    nearby: [
+      "Walk to parks & nature reserves",
+      "Award-winning coffee nearby",
+      "Restaurants & groceries minutes away",
+      "5 min to I-5",
+      "Bush’s Pasture Park & downtown",
+    ],
+    rooms: ["Bedroom: queen"],
+    petsConsidered: true,
+    furnishedFinder: "https://www.furnishedfinder.com/property/945618_1",
+    art: "wave",
+    photos: [
+      L(pp, "living-room", "Living room with a caramel velvet sofa, two abstract paintings, leather ottoman and the breakfast bar"),
+      L(pp, "living-tv", "Living room with a smart TV, walnut media console, corduroy swivel chair and sofa by two tall windows"),
+      P(pp, "sofa-art", "Velvet sofa with woven pillows under two textured abstract paintings, beside a floor lamp"),
+      L(pp, "kitchen-tv", "Kitchen with walnut cabinets, terrazzo breakfast bar and leather stools, next to the wall-mounted TV"),
+      L(pp, "kitchen", "Kitchen with full-size stainless range, microwave and French-door fridge, and a sunburst clock"),
+      P(pp, "kitchen-view", "View from the sofa to the kitchen, entry door and bench"),
+      P(pp, "place-setting", "Breakfast bar place setting with a leaf-painted bowl and woven placemat"),
+      L(pp, "bedroom", "Bedroom with a queen bed, rust checkered quilt, linen pillows and abstract art"),
+      P(pp, "bedroom-door", "Looking through the door into the bedroom"),
+      P(pp, "laundry", "Washer and dryer behind linen curtains in the bedroom, with an iron and hangers"),
+      P(pp, "bathroom", "Bathroom with a walnut vanity, black fixtures and a sage shower curtain"),
     ],
   },
 ];
