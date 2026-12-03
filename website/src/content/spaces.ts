@@ -155,6 +155,7 @@ export const spaces: Space[] = [
     furnishedFinder: "https://www.furnishedfinder.com/property/384010_1",
     art: "pine",
     photos: [
+      L(o, "living-tv", "Sunny living room with a green velvet sofa, leather sling chair, walnut cabinet and a gallery wall around the smart TV"),
       L(o, "living-room", "Living room with a green velvet sofa, mustard pillows and a framed northern flicker print"),
       L(o, "table-setting", "Breakfast bar set for two with terracotta dishes, looking into the sunny living room"),
       L(o, "gallery-wall", "Mid-century living room with a walnut cabinet, leather sling chair and a gallery wall featuring The Great Wave print"),
