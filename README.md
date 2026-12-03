@@ -17,6 +17,7 @@ The operations hub for [Nestwell Stays LLC](https://www.staynestwell.com), a fam
 
 | Product | Status | What it does |
 |---|---|---|
+| **Website** (`website/`) | ✅ v1 | The public site, staynestwell.com: spaces, insurance housing, relocation, inquiry form. Its own Vercel project; see [website/README.md](website/README.md). |
 | **Crew** (`/crew`) | ✅ v0.3 | The family crew works in the business. Jobs and claimable extra jobs with required photo proof, an hourly shift clock with weekly pay, daily routine check-offs for payroll crew, parent review and approval, pay tracking, weekly activity pages and a CPA export. |
 | Turnover Checklists | Planned | Move-in and move-out checklists for each property, with photo proof |
 | Inventory & Restock | Planned | Linen and supply counts that build the shopping list |
