@@ -1503,3 +1503,21 @@ p {
   68%, 80% { transform: rotate(-3deg); }
   86% { transform: rotate(1deg); }
 }
+
+/* who we house: pine-island woodblock as the section's background */
+.section--pines { background: #e9eee2; overflow: hidden; isolation: isolate; }
+.pines-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.pines-bg svg { position: absolute; height: auto; }
+.pines-bg__top { width: min(640px, 50%); right: -5%; top: 22px; opacity: .9; }
+.section--pines .section__lede { max-width: 34em; }
+.pines-bg__bottom { width: max(900px, 88%); left: -10%; bottom: -18px; opacity: .45; }
+.section--pines .audience { border-top: 4px solid var(--indigo); }
+.section--pines .audience--1 { border-top-color: var(--forest); }
+.section--pines .audience--2 { border-top-color: var(--persimmon); }
+@media (max-width: 1020px) {
+  .pines-bg__top { width: 70%; top: auto; bottom: 40%; opacity: .35; }
+}
+@media (max-width: 760px) {
+  .pines-bg__top { display: none; }
+  .pines-bg__bottom { width: 260%; left: -60%; }
+}

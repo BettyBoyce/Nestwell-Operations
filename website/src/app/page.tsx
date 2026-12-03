@@ -2,7 +2,7 @@ import Link from "next/link";
 import { audiences, faqs, included, site } from "@/content/site";
 import { spaces } from "@/content/spaces";
 import Image from "next/image";
-import { BambooMist, Hanko, NestingFlicker, PineIslands, Seigaiha, SpiralClouds } from "@/components/Art";
+import { BambooMist, Hanko, NestingFlicker, PineIslands, Seigaiha } from "@/components/Art";
 import { SpaceCard } from "@/components/SpaceCard";
 import { CtaBand, Faq, JsonLd, faqJsonLd } from "@/components/Chrome";
 
@@ -65,7 +65,11 @@ export default function Home() {
       </section>
 
       {/* WHO WE HOUSE */}
-      <section className="section">
+      <section className="section section--pines">
+        <div className="pines-bg" aria-hidden="true">
+          <PineIslands seed={12} className="pines-bg__top" />
+          <PineIslands seed={29} className="pines-bg__bottom" />
+        </div>
         <div className="wrap">
           <div className="section__head">
             <p className="eyebrow">Who we house</p>
@@ -75,11 +79,6 @@ export default function Home() {
           <div className="audience-grid">
             {audiences.map((a, i) => (
               <Link key={a.slug} href={`/${a.slug}`} className={`audience audience--${i}`}>
-                <div className="audience__art">
-                  {i === 0 && <SpiralClouds seed={5} />}
-                  {i === 1 && <PineIslands seed={12} />}
-                  {i === 2 && <BambooMist seed={33} poles={6} />}
-                </div>
                 <div className="audience__body">
                   <p className="eyebrow">{a.short}</p>
                   <h3>{a.title}</h3>
