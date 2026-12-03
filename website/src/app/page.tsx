@@ -101,7 +101,7 @@ export default function Home() {
               When you’ve just lost the use of your home, or you’re starting fresh in a new city, the last thing you need is a trip to buy sheets and a can opener. We set up every Nestwell home the way we’d want it for our own family.
             </p>
             <figure className="included__photo">
-              <Image src="/photos/stocked-cabinet.jpg" alt="Kitchen cabinet stocked with bowls, plates and mugs" width={1336} height={2000} sizes="(max-width: 760px) 100vw, 30vw" />
+              <Image src="/photos/wave-gallery-wall.jpg" alt="Living room with a walnut cabinet, leather sling chair and a gallery wall around The Great Wave print, open to the kitchen" width={1380} height={2000} sizes="(max-width: 760px) 100vw, 30vw" />
             </figure>
           </div>
           <ol className="included__list">
