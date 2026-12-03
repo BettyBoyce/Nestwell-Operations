@@ -355,22 +355,37 @@ export type BirdKind = keyof typeof BIRD_NAMES;
 /** The bird for a home, shown beside its name. Still unless `live`. */
 export function SpaceBird({ bird, live, className }: { bird: BirdKind; live?: boolean; className?: string }) {
   const cls = `space-bird space-bird--${bird} ${live ? "space-bird--live" : "space-bird--still"} ${className ?? ""}`;
-  // Decorative on cards (the card's link already names the home); labelled on the home's page.
-  const label = live ? { role: "img", "aria-label": BIRD_NAMES[bird] } : { "aria-hidden": true as const };
+  // Sits inside the home's heading, so it's decorative: the name already says it all.
+  const label = { "aria-hidden": true as const, title: BIRD_NAMES[bird] };
   if (bird === "flicker-nest") {
     return (
-      <div className={cls} {...label}>
+      <span className={cls} {...label}>
         <NestingFlicker />
-      </div>
+      </span>
     );
   }
   return (
-    <div className={cls} {...label}>
+    <span className={cls} {...label}>
       <svg viewBox="0 0 200 230" aria-hidden="true">
         <FlickerDefs />
         {bird === "flicker" ? <PerchedFlicker /> : bird === "sandpiper" ? <SandpiperBird /> : <MeadowlarkBird />}
       </svg>
-    </div>
+    </span>
+  );
+}
+
+/** A home's name with its bird tucked right after the last word (never wrapped apart). */
+export function NameWithBird({ name, bird, live }: { name: string; bird?: BirdKind; live?: boolean }) {
+  if (!bird) return <>{name}</>;
+  const i = name.lastIndexOf(" ");
+  return (
+    <>
+      {name.slice(0, i + 1)}
+      <span className="name-bird">
+        {name.slice(i + 1)}
+        <SpaceBird bird={bird} live={live} />
+      </span>
+    </>
   );
 }
 

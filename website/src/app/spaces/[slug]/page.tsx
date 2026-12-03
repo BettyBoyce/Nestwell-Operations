@@ -6,7 +6,7 @@ import { bedsLabel, getSpace, spaces } from "@/content/spaces";
 import { included, site } from "@/content/site";
 import { SpaceCover, SpaceCard } from "@/components/SpaceCard";
 import { CtaBand, JsonLd } from "@/components/Chrome";
-import { SpaceBird } from "@/components/Art";
+import { NameWithBird } from "@/components/Art";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -62,10 +62,9 @@ export default async function SpacePage({ params }: Props) {
               <p className="eyebrow">
                 {s.neighborhood} · {s.kind}
               </p>
-              <div className="space-hero__title">
-                <h1>{s.name}</h1>
-                {s.bird && <SpaceBird bird={s.bird} live />}
-              </div>
+              <h1 className="space-hero__title">
+                <NameWithBird name={s.name} bird={s.bird} live />
+              </h1>
               <p className="space-hero__meta">
                 {bedsLabel(s)}
                 {s.sqft ? ` · ${s.sqft.toLocaleString()} sq ft` : ""}

@@ -1530,27 +1530,19 @@ p {
 /* ------------------------------------------------------------------ */
 /* Each home's bird, beside its name. Still on cards, alive on its page */
 /* ------------------------------------------------------------------ */
-.space-card__title,
-.space-hero__title {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-}
-.space-card__title { margin-bottom: 0.2em; }
-.space-card__title h3 { margin: 0 0 0.15em; }
-.space-hero__title { margin-bottom: 0.5rem; }
-.space-hero__title h1 { margin: 0; }
+.space-card__title { margin: 16px 0 0.15em; }
+.space-hero__title { margin-top: 22px; }
+.name-bird { white-space: nowrap; }
 .space-bird {
   position: relative;
-  flex: none;
+  display: inline-block;
   aspect-ratio: 200 / 230;
   pointer-events: none;
 }
 .space-bird > svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .space-bird .nesting { position: absolute; inset: 0; }
-.space-card__title .space-bird { width: 66px; margin: -24px -6px 0 0; }
-.space-hero__title .space-bird { width: clamp(84px, 9vw, 124px); margin: -30px 0 0; }
+.space-card__title .space-bird { width: 52px; margin: -40px 0 0 6px; vertical-align: -0.12em; }
+.space-hero__title .space-bird { width: clamp(70px, 7vw, 100px); margin: -60px 0 0 10px; vertical-align: -0.1em; }
 .space-bird--still,
 .space-bird--still * { animation: none !important; }
 .space-bird__body,
