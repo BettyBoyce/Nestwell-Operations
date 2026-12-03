@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { audiences, faqs, included, site } from "@/content/site";
-import { featured, spaces } from "@/content/spaces";
+import { spaces } from "@/content/spaces";
 import Image from "next/image";
 import { BambooMist, Hanko, NestingFlicker, PineIslands, Seigaiha, SpiralClouds } from "@/components/Art";
 import { SpaceCard } from "@/components/SpaceCard";
@@ -50,18 +50,17 @@ export default function Home() {
       {/* LOOK INSIDE */}
       <section className="section section--tight">
         <div className="wrap mosaic">
-          <figure className="mosaic__a">
-            <Image src={featured.living.src} alt={featured.living.alt} fill sizes="(max-width: 760px) 100vw, 60vw" className="cover-img" />
-          </figure>
-          <figure className="mosaic__b">
-            <Image src={featured.kitchen.src} alt={featured.kitchen.alt} fill sizes="(max-width: 760px) 100vw, 40vw" className="cover-img" />
-          </figure>
-          <figure className="mosaic__c">
-            <Image src="/photos/iron-bed.jpg" alt="Bedroom with an iron bed, mustard duvet and bedside lamps" fill sizes="(max-width: 760px) 50vw, 20vw" className="cover-img" />
-          </figure>
-          <figure className="mosaic__d">
-            <Image src={featured.stainedGlass.src} alt={featured.stainedGlass.alt} fill sizes="(max-width: 760px) 50vw, 20vw" className="cover-img" />
-          </figure>
+          {[
+            ["a", "/photos/fireplace-living.jpg", "Living room with a deep orange sectional, live-edge coffee table and electric fireplace", "(max-width: 760px) 100vw, 45vw"],
+            ["b", "/photos/mustard-bedroom.jpg", "Bedroom with a mustard duvet, iron bed frame, woven wall baskets and warm bedside lamps", "(max-width: 760px) 50vw, 25vw"],
+            ["c", "/photos/bright-bathroom.jpg", "Bright bathroom with a capiz shell mobile in the window and a dark wood vanity", "(max-width: 760px) 50vw, 15vw"],
+            ["d", "/photos/amber-glassware.jpg", "Kitchen cabinet stocked with amber glassware, wine glasses, bowls and plates", "(max-width: 760px) 50vw, 25vw"],
+            ["e", "/photos/spice-rack.jpg", "Spice rack with paprika, thyme, coriander and a pepper grinder by the stove", "(max-width: 760px) 50vw, 15vw"],
+          ].map(([k, src, alt, sizes]) => (
+            <figure key={k} className={`mosaic__${k}`}>
+              <Image src={src} alt={alt} fill sizes={sizes} className="cover-img" priority={k === "a"} />
+            </figure>
+          ))}
         </div>
       </section>
 
