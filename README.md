@@ -12,6 +12,8 @@ The operations hub for [Nestwell Stays LLC](https://www.staynestwell.com), a fam
 | [Crew position descriptions](docs/positions/README.md) | Official roles for each crew member |
 | **[Brand kit](brand/README.md)** | Logos, colors, fonts, artwork, voice and photo style ([visual guide](brand/guide.html)) |
 | [Roadmap](docs/ROADMAP.md) | What's built and what's next |
+| [Media library](media/README.md) | Photos and videos of properties, garden, team and family |
+| [Website summary](docs/WEBSITE.md) | What staynestwell.com says: guests served, amenities, fixes needed |
 
 ## Products
 
