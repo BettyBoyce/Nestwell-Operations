@@ -1,0 +1,371 @@
+<title>The Meadowlark Welcome Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, calm welcome for people settling in after a hard week or a big move
+   IDEA a printed house guidebook left on the counter: Nestwell paper, forest bands, one meadowlark
+   PICTURE the cover: the garden-front photo beside a forest panel with the singing meadowlark
+   COLOUR paper ground, forest bands, persimmon for actions, meadowlark gold for the bees and orchard
+   TYPE DM Serif Display + DM Sans (the brand kit)
+   LAYOUT laptop: photo | forest panel; sections alternate text and photo. phone: photo, title, then one column */
+:root{color-scheme:light dark;
+--paper:light-dark(#F4EEE3,#17211c);--card:light-dark(#FBF8F2,#1f2b25);--paper2:light-dark(#EBE3D3,#23302a);
+--ink:light-dark(#1F2B29,#efe8dc);--soft:light-dark(#4D5955,#c3c0b6);--line:light-dark(#d9cfbd,#34433b);
+--forest:#2F4E3D;--forestd:#233B2E;--cream:#F4EEE3;--persimmon:light-dark(#C8553A,#e07a5f);--copper:#B87333;
+--gold:#E0B33A;--goldsoft:light-dark(#f6e6b4,#3a3420);--sage:light-dark(#DFE7D3,#25352b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:.45em}
+h3{font-size:23px;margin-bottom:.3em}
+p{margin:0 0 .9em}
+a{color:var(--persimmon)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,84px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.lede{font-size:19px;color:var(--soft);max-width:36em}
+.kicker{color:var(--copper);font-weight:700;font-size:15px;margin-bottom:.5em}
+
+/* cover */
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--forest);color:var(--cream)}
+.cover__photo{min-height:560px}
+.cover__panel{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(28px,5vw,64px) max(5vw,16px,env(safe-area-inset-right,0px)) clamp(28px,5vw,56px) clamp(28px,5vw,64px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:"DM Serif Display",serif;font-size:26px}
+.brand svg{width:44px;height:44px}
+.brand small{display:block;font-family:"DM Sans";font-size:12px;letter-spacing:.14em;opacity:.8}
+.cover h1{font-size:clamp(44px,6vw,76px);margin:.1em 0 .25em}
+.cover p{font-size:19px;opacity:.92;max-width:24em}
+.cover__bird{width:min(210px,42%);align-self:flex-end;background:var(--cream);border-radius:50%;padding:18px 16px 6px;aspect-ratio:1;display:grid;place-items:center}
+.cover__bird svg{width:100%;height:auto}
+.cover__foot{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.addr{font-size:15px;opacity:.85}
+
+/* contents */
+.toc{background:var(--paper2)}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 22px}
+.toc a{display:block;color:var(--ink);text-decoration:none;font-weight:500;border-top:2px solid var(--forest);padding-top:8px}
+.toc a span{display:block;font-family:"DM Serif Display",serif;font-size:22px;color:var(--copper);line-height:1}
+
+/* two-column section */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.split--flip>:first-child{order:2}
+.photo{border-radius:14px;overflow:hidden;aspect-ratio:4/3;background:var(--paper2)}
+.photo--tall{aspect-ratio:4/5}
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.note--gold{background:var(--goldsoft);border-color:transparent}
+.note h3{font-size:21px}
+.sign{font-family:"DM Serif Display",serif;font-size:24px;margin-top:.4em}
+
+/* stats */
+.forest{background:var(--forest);color:var(--cream)}
+.forest .lede{color:#d8e0d6}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:34px 0 0;padding:0;list-style:none}
+.stats li{border-top:1px solid rgba(244,238,227,.35);padding-top:12px}
+.stats b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(40px,5vw,58px);line-height:1;color:var(--gold)}
+.stats span{font-size:15px;color:#d8e0d6}
+
+/* places */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.place{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.place .photo{border-radius:0;aspect-ratio:16/10}
+.place div.t{padding:20px 22px 8px}
+.place p{color:var(--soft);font-size:16px}
+.map{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px;align-items:center;margin-top:40px}
+.map .photo{aspect-ratio:600/777;background:#fff}
+.map .photo img{object-fit:contain}
+
+/* nearby */
+.near{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:0}
+.near li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.near b{font-family:"DM Serif Display",serif;font-weight:400;font-size:21px;line-height:1.2}
+.near span{color:var(--soft);font-size:16px}
+
+/* salem */
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:28px}
+.groups h3{border-bottom:2px solid var(--forest);padding-bottom:8px;margin-bottom:12px}
+.groups ul{list-style:none;margin:0;padding:0}
+.groups li{padding:8px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--soft)}
+.groups li b{color:var(--ink);font-weight:700;display:block}
+
+/* rules */
+.rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.rule{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.rule p{font-size:16px;color:var(--soft);margin:0}
+
+/* contacts */
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.contact{border-radius:14px;padding:24px;background:var(--card);border:1px solid var(--line)}
+.contact--sos{background:var(--persimmon);color:#fff;border:0}
+.contact.contact--sos p,.contact--sos .num,.contact--sos h3{color:#fff}
+.contact .num{font-family:"DM Serif Display",serif;font-size:32px;line-height:1.1;white-space:nowrap;margin:.2em 0 .3em}
+.contact p{font-size:16px;color:var(--soft);margin:0}
+.next{margin-top:34px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+.next svg{width:64px;height:64px}
+
+.close{text-align:left}
+.close .split{align-items:end}
+.hanko{display:inline-grid;place-items:center;width:62px;height:62px;background:var(--persimmon);color:#fff;border-radius:8px;font-size:34px;font-family:serif;transform:rotate(-4deg)}
+footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
+
+@media(max-width:860px){
+ .toc ol{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .cover{grid-template-columns:1fr}
+ .cover__photo{min-height:0;aspect-ratio:4/3}
+ .split,.map{grid-template-columns:1fr}
+ .split--flip>:first-child{order:0}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .groups,.rules,.contacts{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .near li{grid-template-columns:1fr;gap:2px}
+ .cover__bird{width:120px;padding:10px 10px 2px}
+}
+@page{size:letter;margin:0}
+@media print{
+ :root{color-scheme:light}
+ body{font-size:13px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .toc{display:none}
+ .band{padding:.55in .6in}
+ .cover{grid-template-columns:1fr;grid-template-rows:5.4in 5.6in;height:11in;overflow:hidden}
+ .cover__photo{min-height:0;height:5.4in;aspect-ratio:auto}
+ .cover__panel{padding:.4in .6in;gap:10px}
+ .cover h1{font-size:50px}
+ .cover p{font-size:15px}
+ .cover__bird{width:120px;padding:10px 10px 2px}
+ footer{display:none}
+ .pb{break-before:page;min-height:11in}
+ .forest.pb,#help{min-height:0}
+ .forest.pb{padding-bottom:.35in}
+ .place .photo{aspect-ratio:16/8}
+ .place div.t{padding:12px 14px 4px}
+ .map{grid-template-columns:auto 1fr;gap:24px;margin-top:22px;break-inside:avoid}
+ .map .photo{height:4.6in;aspect-ratio:600/777;width:auto}
+ .place,.rule,.contact,.note,.near li,.groups li{break-inside:avoid}
+ h2{font-size:32px} .lede{font-size:15px} .stats b{font-size:40px!important}
+ .split{grid-template-columns:1.1fr .9fr} .split--flip>:first-child{order:2}
+ .cards{grid-template-columns:1fr 1fr;gap:16px}
+ .rules,.contacts,.groups{grid-template-columns:repeat(3,1fr);gap:14px}
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .place p,.rule p,.contact p,.groups li,.near span{font-size:12.5px}
+ .near li{grid-template-columns:7em 1fr}
+ .contact .num{font-size:24px}
+ a{color:inherit;text-decoration:none}
+}
+</style>
+
+<header class="cover">
+  <div class="cover__photo"><img src="img/cover.jpg" alt="The Meadowlark's front garden, full of lavender and daisies, with Adirondack chairs on the porch"></div>
+  <div class="cover__panel">
+    <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#b87333"></circle><g fill="none" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round"><path d="M13 31 C 16 52, 32 68, 54 68 C 72 68, 84 55, 87 37"></path><path d="M19 36 C 30 44, 50 48, 66 44 C 74 42, 80 38, 83 34"></path><path d="M26 30 C 30 40, 38 47, 52 49"></path><path d="M41 40 C 52 36, 64 36, 76 42"></path><path d="M20 41 C 24 54, 36 62, 52 63 C 64 64, 74 58, 78 47"></path><path d="M35 54 C 44 58, 58 58, 70 53"></path><path d="M38 69 C 46 70, 52 70, 56 69"></path><path d="M40 58 C 46 61, 52 61, 58 60"></path></g></svg>
+<div>Nestwell<small>STAYS · SALEM, OREGON</small></div></div>
+    <div>
+      <p class="kicker" style="color:var(--gold)">Your welcome guide</p>
+      <h1>Welcome home to The Meadowlark</h1>
+      <p>Everything about Pringle Creek, this quiet pocket of South Salem and living in a Nestwell home, in one place.</p>
+    </div>
+    <div class="cover__foot">
+      <p class="addr">2087 Audubon Ave SE<br>Salem, OR 97302</p>
+      <div class="cover__bird"><svg role="img" aria-label="A western meadowlark singing on a fence post" viewBox="0 0 200 230" aria-hidden="true"><defs><filter id="wash" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="12"></feDisplacementMap><feGaussianBlur stdDeviation="1.2"></feGaussianBlur></filter><filter id="inky"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="1" seed="3"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="1.6"></feDisplacementMap></filter></defs><path filter="url(#wash)" d="M100 184 L 152 184 L 150 230 L 102 230 Z" fill="#8a6a48" opacity=".45"></path><g fill="none" stroke="#1F2B29" stroke-linecap="round" filter="url(#inky)"><path d="M95 184 L 157 183" stroke-width="2.2"></path><path d="M102 186 L 104 230 M 150 186 L 148 230" stroke-width="1.8"></path><path d="M116 194 C 120 204, 115 214, 119 228 M 134 191 L 132 226" stroke-width="1" opacity=".5"></path><path d="M2 206 L 100 204 M 152 203 L 198 201" stroke-width="1.3" opacity=".55"></path><path d="M116 158 L 114 183 M 114 183 L 104 186 M 114 183 L 124 185 M 130 157 L 134 182 M 134 182 L 126 185 M 134 182 L 144 184" stroke-width="1.5"></path></g><g class="space-bird__body"><g filter="url(#wash)"><path d="M138 58 C 150 52, 162 58, 164 68 C 160 76, 160 80, 158 86 C 166 104, 164 130, 146 148 C 130 162, 104 164, 92 156 L 62 176 L 58 166 L 86 146 C 82 120, 96 92, 116 78 C 122 66, 128 60, 138 58 Z" fill="#a88a6a" opacity=".42"></path><path d="M86 146 C 82 120, 96 92, 116 78 C 122 70, 128 63, 136 60 C 126 80, 120 110, 122 150 C 110 158, 96 158, 86 146 Z" fill="#8c6b4c" opacity=".55"></path><path d="M159 70 C 168 92, 166 124, 147 146 C 136 136, 131 110, 139 86 C 144 78, 151 72, 159 70 Z" fill="#E0B33A" opacity=".95"></path><path d="M84 150 L 60 170 L 63 175 L 92 156 Z" fill="#1F2B29" opacity=".6"></path></g><g fill="none" stroke="#1F2B29" stroke-linecap="round" stroke-linejoin="round" filter="url(#inky)"><path d="M138 58 C 150 52, 162 58, 164 68 C 160 76, 160 80, 158 86 C 166 104, 164 130, 146 148 C 130 162, 104 164, 92 156 L 62 176 L 58 166 L 86 146 C 82 120, 96 92, 116 78 C 122 66, 128 60, 138 58" stroke-width="2"></path><path d="M138 58 C 150 52, 162 58, 164 68 C 160 76, 160 80, 158 86 C 166 104, 164 130, 146 148 C 130 162, 104 164, 92 156 L 62 176 L 58 166 L 86 146 C 82 120, 96 92, 116 78 C 122 66, 128 60, 138 58" stroke-width="1" opacity=".5" transform="translate(1.4 -1) rotate(.6 100 100)"></path><path d="M126 66 C 134 57, 150 54, 161 61" stroke-width="3.4" opacity=".75"></path><path d="M140 70 L 157 69" stroke-width="1.6" opacity=".75"></path><path d="M120 82 C 104 100, 96 124, 98 150" stroke-width="1.5"></path><path d="M90 134 l -5.2 3.3" stroke-width="1.3" opacity=".7"></path><path d="M103 129 l -7.0 4.4" stroke-width="1.3" opacity=".7"></path><path d="M114 114 l -7.6 4.2" stroke-width="1.3" opacity=".7"></path><path d="M102 153 l -5.1 3.4" stroke-width="1.3" opacity=".7"></path><path d="M99 128 l -7.6 4.6" stroke-width="1.3" opacity=".7"></path><path d="M117 106 l -6.7 3.1" stroke-width="1.3" opacity=".7"></path><path d="M98 108 l -5.7 3.5" stroke-width="1.3" opacity=".7"></path><path d="M114 148 l -7.7 3.9" stroke-width="1.3" opacity=".7"></path><path d="M123 132 l -7.9 4.4" stroke-width="1.3" opacity=".7"></path><path d="M92 115 l -6.5 4.6" stroke-width="1.3" opacity=".7"></path><path d="M93 109 l -5.6 4.9" stroke-width="1.3" opacity=".7"></path><path d="M95 115 l -5.0 3.9" stroke-width="1.3" opacity=".7"></path><path d="M109 146 l -7.1 3.5" stroke-width="1.3" opacity=".7"></path><path d="M109 136 l -6.4 4.0" stroke-width="1.3" opacity=".7"></path><path d="M115 108 l -7.5 3.9" stroke-width="1.3" opacity=".7"></path><path d="M109 140 l -6.3 3.4" stroke-width="1.3" opacity=".7"></path><path d="M124 131 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M123 132 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M120 132 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M130 148 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M134 130 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M124 138 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M131 147 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M127 148 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M123 131 l -3 4" stroke-width="1.2" opacity=".6"></path><path d="M139 96 C 144 103, 148 109, 151 115 C 154 107, 158 100, 163 93" stroke-width="4.2"></path></g><path d="M132 61 C 140 57, 150 57, 158 61" stroke="#efdcbc" stroke-width="1.2" stroke-linecap="round" fill="none"></path><path d="M152 63 L 160 64" stroke="#E0B33A" stroke-width="2.4" stroke-linecap="round"></path><path d="M66 172 L 88 156" stroke="#f6efe2" stroke-width="1.6" stroke-linecap="round"></path><g transform="rotate(-10 161 71)"><path d="M162 70 L 188 66 L 159 76 Z" fill="#c9c2b6" stroke="#1F2B29" stroke-width="1.2" stroke-linejoin="round"></path></g><path d="M160 62 L 195 56 L 162 70 Z" fill="#c9c2b6" stroke="#1F2B29" stroke-width="1.3" stroke-linejoin="round"></path><circle cx="149" cy="66" r="2.5" fill="#1F2B29"></circle></g></svg></div>
+    </div>
+  </div>
+</header>
+
+<nav class="band toc" aria-label="In this guide">
+  <ol class="wrap">
+    <li><a href="#front-row"><span>1</span>Your front row</a></li>
+    <li><a href="#pringle-creek"><span>2</span>Pringle Creek</a></li>
+    <li><a href="#nearby"><span>3</span>Close to everything</a></li>
+    <li><a href="#salem"><span>4</span>Around Salem</a></li>
+    <li><a href="#neighbors"><span>5</span>Good neighbors</a></li>
+    <li><a href="#help"><span>6</span>Help and contacts</a></li>
+  </ol>
+</nav>
+
+<section class="band pb">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">A note from us</p>
+      <h2>We're glad you're here</h2>
+      <p class="lede">Whether you're here because of a move, a new job or a hard week back home, we want The Meadowlark to feel like yours from the first night.</p>
+      <p>This guide covers the neighborhood: the trails and creek, the orchard and beehives across the way, where to get a good coffee and how to be a good neighbor in a close-knit community. On the day your lease starts, we'll send a second guide just for the house, with the Wi-Fi, TVs and appliances.</p>
+      <p>We're a veteran-owned, family-run business, and we're local. If something isn't right, or you just want a dinner recommendation, call or text us.</p>
+      <p class="sign">Betty &amp; Brandon</p>
+    </div>
+    <div class="photo photo--tall"><img src="img/reading-chairs.jpg" alt="Two mustard reading chairs by a sunny window inside The Meadowlark"></div>
+  </div>
+</section>
+
+<section class="band pb" id="front-row" style="background:var(--sage)">
+  <div class="wrap split split--flip">
+    <div>
+      <p class="kicker">1 · Your front row</p>
+      <h2>An orchard, a meadow and the bees across the way</h2>
+      <p class="lede">The Meadowlark faces one of Pringle Creek's loveliest green spaces: an open meadow, the community's big fruit-tree orchard and a row of beehives.</p>
+      <p>Mornings start with birdsong and the hum of the hives. In spring the orchard blooms white, and by late summer the trees are heavy with fruit. The hives belong to the community and are cared for by a local beekeeper, which is why you'll spot bees all over the gardens around the house.</p>
+      <div class="note note--gold">
+        <h3>Living with the bees</h3>
+        <p style="margin:0">Honeybees are gentle when left alone. Enjoy them from a few steps back, keep the path in front of the hives clear, and never open, tap or move a hive. If anyone in your household has a bee allergy, please tell us when you move in.</p>
+      </div>
+    </div>
+    <div style="display:grid;gap:18px">
+      <div class="photo"><img src="img/orchard.jpg" alt="Pear trees in white spring blossom in the Pringle Creek orchard"></div>
+      <div class="photo" style="aspect-ratio:16/8"><img src="img/bee-mugs.jpg" alt="Honeybee mugs on the kitchen shelf at The Meadowlark"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band forest pb" id="pringle-creek">
+  <div class="wrap">
+    <p class="kicker" style="color:var(--gold)">2 · Pringle Creek Community</p>
+    <h2>A neighborhood built around the outdoors</h2>
+    <p class="lede">Pringle Creek is a sustainably minded neighborhood on the grounds of the old Fairview campus in South Salem. It was planned around green space, walking and growing food, so the paths, gardens and creek are here for you to enjoy, every day.</p>
+    <ul class="stats">
+      <li><b>35%</b><span>of the neighborhood is shared green space</span></li>
+      <li><b>1.5 mi</b><span>of walking trails through the community</span></li>
+      <li><b>1930s</b><span>glasshouses, restored for year-round growing</span></li>
+      <li><b style="font-size:clamp(30px,3.4vw,42px);padding-block:.12em">Salmon-Safe</b><span>the restored creek the community is named for</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="cards">
+      <article class="place">
+        <div class="photo"><img src="img/creek.jpg" alt="Pringle Creek running between grassy, tree-lined banks"></div>
+        <div class="t"><h3>The creek and trails</h3><p>Pringle Creek runs the length of the community. It has been restored and certified Salmon-Safe, which means the water is clean enough for native salmon. Benches along the banks make a quiet place to sit, and the trails loop past the orchards, gardens and stands of old fir and sequoia.</p></div>
+      </article>
+      <article class="place">
+        <div class="photo"><img src="img/glasshouses.jpg" alt="Two white historic glasshouses on a lawn under an old oak"></div>
+        <div class="t"><h3>The glasshouses and urban farm</h3><p>A pair of 1930s glasshouses sit at the heart of the community's urban farm, surrounded by orchards and garden beds. You'll often find the farmer or volunteers working there, so stop and say hello. Ask us what's growing and how to buy seasonal produce.</p></div>
+      </article>
+      <article class="place">
+        <div class="photo"><img src="img/painters-hall.jpg" alt="Painters Hall, a sage-green community building surrounded by native plants"></div>
+        <div class="t"><h3>Painters Hall</h3><p>The community clubhouse at 3911 Village Center Drive, a 1930s building now powered by its own rooftop solar. When it's unlocked during regular business hours and no event is on, it's a calm place to work on a laptop or play pool or ping-pong. Thinking of going after 4pm or on a weekend? Ask us first and we'll check the schedule.</p></div>
+      </article>
+      <article class="place">
+        <div class="photo"><img src="img/garden.jpg" alt="Native plant garden with lavender and grasses beside a grey house"></div>
+        <div class="t"><h3>Orchards and gardens</h3><p>Fruit trees and berry bushes are planted throughout the neighborhood, and many are open to residents and guests for U-pick. Help yourself to a little for your table, take modest amounts so there's enough for everyone, and never pick to sell.</p></div>
+      </article>
+    </div>
+    <div class="map">
+      <div class="photo"><img src="img/map.jpg" alt="Illustrated Pringle Creek community map showing trails, orchards, the creek, Painters Hall and the garbage and recycling area"></div>
+      <div>
+        <h3 style="font-size:30px">Find your way around</h3>
+        <p>The community map shows the trails, the creek, the orchards, Painters Hall and the shared garbage and recycling area. The Meadowlark sits on Audubon Avenue, right across from the meadow and orchard.</p>
+        <p style="color:var(--soft)">Wander anywhere the paths go. The trails are shared by the whole community and its guests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pb" id="nearby" style="background:var(--paper2)">
+  <div class="wrap split">
+    <div>
+      <p class="kicker">3 · Close to everything</p>
+      <h2>A slower pace, without being out of the way</h2>
+      <p class="lede">This pocket of South Salem feels tucked away: quiet streets, birdsong and neighbors who wave. But you're only minutes from the I-5 corridor, grocery stores and the rest of the city.</p>
+      <ul class="near">
+        <li><b>Prismatic Coffee</b><span>Right in the neighborhood, a short walk away. A colorful café in a restored, roughly 90-year-old carpentry workshop with its original wood trusses. They roast their own beans. Our favorite morning walk.</span></li>
+        <li><b>Groceries</b><span>Full-size grocery stores are a short drive away, so stocking the fridge on move-in day is easy.</span></li>
+        <li><b>I-5</b><span>Close by for commutes to downtown Salem, Portland or Eugene, without highway noise at home.</span></li>
+        <li><b>Downtown</b><span>An easy drive to downtown Salem, the Capitol, the riverfront and the city's restaurants.</span></li>
+      </ul>
+    </div>
+    <div class="photo photo--tall"><img src="img/fireplace.jpg" alt="The Meadowlark's living room with fireplace and leafy view out the window"></div>
+  </div>
+</section>
+
+<section class="band pb" id="salem">
+  <div class="wrap">
+    <p class="kicker">4 · Around Salem</p>
+    <h2>Our favorite things to do</h2>
+    <p class="lede">A few places we send everyone. Hours change with the seasons, so check before you go.</p>
+    <div class="groups">
+      <div>
+        <h3>Get outside</h3>
+        <ul>
+          <li><b>Minto-Brown Island Park</b>Salem's biggest park: miles of flat river-side trails, meadows and a huge off-leash dog area.</li>
+          <li><b>Bush's Pasture Park</b>Historic Bush House, rose gardens and big old oaks, close to downtown.</li>
+          <li><b>Riverfront City Park</b>Willamette River walk, the carousel and the walking bridge to Wallace Marine Park.</li>
+          <li><b>Silver Falls State Park</b>The Trail of Ten Falls, under an hour's drive. Worth a full day.</li>
+          <li><b>The Oregon Garden</b>Themed gardens in nearby Silverton.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Wine, beer and a night out</h3>
+        <ul>
+          <li><b>Willamette Valley Vineyards</b>Tasting room with views over the valley, just south of Salem.</li>
+          <li><b>Cória Estates</b>A small family winery in the hills south of town.</li>
+          <li><b>Gilgamesh Brewing: The Campus</b>Big, relaxed brewpub with food and outdoor seating.</li>
+          <li><b>Santiam Brewing</b>Local brewery and taproom.</li>
+          <li><b>Heroes Tap House</b>Taps, food and the game on.</li>
+          <li><b>Northern Lights Theatre Pub</b>Movies with dinner and a drink.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Places to eat</h3>
+        <ul>
+          <li><b>Gerry Frank's Konditorei</b>A Salem classic for cake and coffee.</li>
+          <li><b>Ritter's Housemade Foods</b>Comfort food made from scratch, downtown.</li>
+          <li><b>Basil &amp; Board</b></li>
+          <li><b>Big Blue Thai BBQ</b></li>
+          <li><b>Chopstick Brothers</b></li>
+          <li><b>La Hacienda Real</b></li>
+          <li><b>The Cozy Taberna</b></li>
+          <li><b>The Shaka Brah Cafe &amp; Catering</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band pb" id="neighbors" style="background:var(--sage)">
+  <div class="wrap">
+    <p class="kicker">5 · Being a good neighbor</p>
+    <h2>A few community basics</h2>
+    <p class="lede">Pringle Creek is home to many families and has an HOA with its own rules. These apply to every Nestwell home here.</p>
+    <div class="rules">
+      <div class="rule"><h3>Quiet hours</h3><p>From 10pm to 8am, keep noise low, and keep music or TV from being heard outside at any hour.</p></div>
+      <div class="rule"><h3>Smoke-free</h3><p>No smoking or vaping indoors. Cannabis isn't allowed anywhere on the property, indoors or out, under HOA rules.</p></div>
+      <div class="rule"><h3>Garbage and recycling</h3><p>Use the community's shared garbage and recycling area shown on the map, and sort recycling as marked on the bins.</p></div>
+      <div class="rule"><h3>Dogs on the trails</h3><p>It's a dog-friendly neighborhood. HOA rules say every dog stays leashed outdoors, and owners pick up after them.</p></div>
+      <div class="rule"><h3>Orchards and gardens</h3><p>Pick a little, never all of it, and never for resale. Stay on the paths through planted beds.</p></div>
+      <div class="rule"><h3>Something broke?</h3><p>Accidents happen. Tell us right away. Small things usually cost you nothing, and we'll agree on anything bigger together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pb" id="help">
+  <div class="wrap">
+    <p class="kicker">6 · Help and contacts</p>
+    <h2>Call or text us, any time</h2>
+    <p class="lede">No question is too small. If something seems off in the house, tell us early so we can fix it.</p>
+    <div class="contacts">
+      <div class="contact"><h3>Betty</h3><p class="num">503-990-9183</p><p>Your first call: your lease, payments, questions and anything else.</p></div>
+      <div class="contact"><h3>Brandon</h3><p class="num">541-418-2033</p><p>Maintenance and repairs, and our backup if you can't reach Betty.</p></div>
+      <div class="contact contact--sos"><h3>Emergency</h3><p class="num">911</p><p>Police, fire or ambulance. Give the address: 2087 Audubon Ave SE, Salem. In a fire, get everyone out, then call. Once you're safe, call us too.</p></div>
+    </div>
+    <div class="next note">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#b87333"></circle><g fill="none" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round"><path d="M13 31 C 16 52, 32 68, 54 68 C 72 68, 84 55, 87 37"></path><path d="M19 36 C 30 44, 50 48, 66 44 C 74 42, 80 38, 83 34"></path><path d="M26 30 C 30 40, 38 47, 52 49"></path><path d="M41 40 C 52 36, 64 36, 76 42"></path><path d="M20 41 C 24 54, 36 62, 52 63 C 64 64, 74 58, 78 47"></path><path d="M35 54 C 44 58, 58 58, 70 53"></path><path d="M38 69 C 46 70, 52 70, 56 69"></path><path d="M40 58 C 46 61, 52 61, 58 60"></path></g></svg>
+
+      <div><h3>Coming next: your home guide</h3><p style="margin:0">On the day your lease starts, we'll send a guide just for The Meadowlark: the Wi-Fi, TVs and streaming, kitchen and laundry, heating and cooling, and the move-out checklist.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band close" style="background:var(--forest);color:var(--cream)">
+  <div class="wrap split">
+    <div>
+      <h2>Welcome to the neighborhood</h2>
+      <p style="font-size:19px;max-width:30em;opacity:.92">Take a walk down to the creek, grab a coffee at Prismatic and say hello to the neighbors. We hope The Meadowlark feels like home.</p>
+      <p class="sign">Betty &amp; Brandon, Nestwell Stays</p>
+    </div>
+    <div style="justify-self:end"><span class="hanko" title="巣 (su): Japanese for nest">巣</span></div>
+  </div>
+</section>
+<footer class="band" style="padding-block:20px"><div class="wrap">Nestwell Stays · Furnished month-to-month homes in Salem, Oregon · Veteran owned, family operated, locally managed</div></footer>
