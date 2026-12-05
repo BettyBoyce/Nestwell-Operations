@@ -125,8 +125,10 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .petinfo .er h3{color:var(--persimmon)}
 .paws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
 .welcome-mat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:end}
-.seal{justify-self:end;width:150px;height:150px;border-radius:50%;background:var(--persimmon);color:#fff;display:grid;place-items:center;text-align:center;font-family:"DM Serif Display",serif;font-size:22px;line-height:1.1;transform:rotate(-6deg);box-shadow:inset 0 0 0 6px rgba(255,255,255,.25),inset 0 0 0 8px var(--persimmon),inset 0 0 0 9px rgba(255,255,255,.6)}
-.seal small{display:block;font-family:"DM Sans";font-size:11px;letter-spacing:.12em;margin-top:6px}
+.seal{justify-self:end;width:150px;height:150px;border-radius:50%;background:var(--persimmon);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;transform:rotate(-6deg);box-shadow:inset 0 0 0 7px var(--persimmon),inset 0 0 0 8.5px rgba(255,255,255,.75)}
+.seal b{font-family:"DM Serif Display",serif;font-weight:400;font-size:25px;line-height:.95;display:block}
+.seal small{font-family:"DM Sans";font-size:10px;font-weight:700;letter-spacing:.16em;line-height:1;opacity:.9}
+.seal i{display:block;width:34px;height:1px;background:rgba(255,255,255,.7)}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 
 @media(max-width:860px){
@@ -180,7 +182,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
  .rules,.contacts,.groups,.paws{grid-template-columns:repeat(3,1fr);gap:14px}
  .petinfo{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px} .petinfo>div{padding:12px 14px} .petinfo li{font-size:11.5px;padding:6px 0} .petinfo li b{font-size:12.5px}
  .pets .rule{padding:12px 14px} .pets .rule h3{font-size:17px} .pets .paws{margin-top:14px}
- .welcome-mat{grid-template-columns:1.3fr .7fr} .seal{justify-self:end;width:120px;height:120px;font-size:18px}
+ .welcome-mat{grid-template-columns:1.3fr .7fr} .seal{justify-self:end;width:120px;height:120px} .seal b{font-size:20px} .seal small{font-size:8px}
  .deco--side{display:block}
  .stats{grid-template-columns:repeat(4,1fr)}
  .place p,.rule p,.contact p,.groups li,.near span{font-size:12.5px}
@@ -390,7 +392,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
         <h2>Your pets are our guests too</h2>
         <p class="lede">We're a pet-welcoming family, and we love meeting the four-legged members of yours. Pringle Creek is a wonderful place to be a dog: soft trails, a creek to sniff along and neighbors who stop to say hello.</p>
       </div>
-      <div class="seal">Pets<br>welcome<small>NESTWELL</small></div>
+      <div class="seal" role="img" aria-label="Pets welcome at Nestwell"><small>NESTWELL</small><i></i><b>Pets<br>welcome</b><i></i><small>SALEM, OR</small></div>
     </div>
     <div class="paws">
       <div class="rule"><h3>Before they arrive</h3><p>Tell us who's coming: name, breed and size. Each Nestwell home has its own pet plan, so we'll confirm it with you and have the house ready for them.</p></div>
