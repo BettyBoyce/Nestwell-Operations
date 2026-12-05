@@ -135,7 +135,7 @@ All artwork is drawn in code on the website, and exported here as SVG (scales to
 
 **Rules for artwork**
 
-- Use **one** motif per piece, as a background or border, never several at once.
+- Use **one** motif per page or section, as a background or border, never several stacked together. Longer pieces (like tenant guides) can rotate motifs from section to section, with a soft paper grain underneath.
 - Keep patterns quiet: low opacity, or behind plenty of empty space. They support the photos and text, not compete with them.
 - Each home has its own bird, drawn in the same ink-over-wash style as the flicker: a northern flicker on a branch (The Flicker), the flicker in its nest (The Flicker Nest), a spotted sandpiper on a shore stone (Piper's Perch) and a western meadowlark singing on a fence post (The Meadowlark). They sit beside the home's name, still on cards and gently moving on the home's own page. New homes get a new bird drawn the same way. Don't add clip-art birds, cartoon birds or bird emoji.
 - Don't put text directly over a busy pattern.

@@ -44,7 +44,7 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 
 /* contents */
 .toc{background:var(--paper2)}
-.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px 22px}
+.toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px 22px}
 .toc a{display:block;color:var(--ink);text-decoration:none;font-weight:500;border-top:2px solid var(--forest);padding-top:8px}
 .toc a span{display:block;font-family:"DM Serif Display",serif;font-size:22px;color:var(--copper);line-height:1}
 
@@ -107,9 +107,26 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .close{text-align:left}
 .close .split{align-items:end}
 .hanko{display:inline-grid;place-items:center;width:62px;height:62px;background:var(--persimmon);color:#fff;border-radius:8px;font-size:34px;font-family:serif;transform:rotate(-4deg)}
+/* texture and brand artwork */
+.band,.cover__panel{position:relative;isolation:isolate;overflow:hidden}
+.tex::before{content:"";position:absolute;inset:0;background:url(art/grain.svg);opacity:.6;mix-blend-mode:multiply;z-index:-2;pointer-events:none}
+.forest.tex::before,.cover__panel.tex::before{mix-blend-mode:soft-light;opacity:.7}
+.deco{position:absolute;z-index:-1;pointer-events:none;max-width:none;height:auto}
+.deco--strip{left:0;right:0;background-repeat:repeat-x;background-size:auto 100%;background-position:center bottom}
+.cover__panel{overflow:hidden}
+.pets{background:light-dark(#F6DCCF,#3a2620)}
+.pets .rule{background:light-dark(#fdf3ec,#2c1f1a);border-color:light-dark(#efc9b6,#4a3028)}
+.paws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
+.welcome-mat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:end}
+.seal{justify-self:end;width:150px;height:150px;border-radius:50%;background:var(--persimmon);color:#fff;display:grid;place-items:center;text-align:center;font-family:"DM Serif Display",serif;font-size:22px;line-height:1.1;transform:rotate(-6deg);box-shadow:inset 0 0 0 6px rgba(255,255,255,.25),inset 0 0 0 8px var(--persimmon),inset 0 0 0 9px rgba(255,255,255,.6)}
+.seal small{display:block;font-family:"DM Sans";font-size:11px;letter-spacing:.12em;margin-top:6px}
 footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 
 @media(max-width:860px){
+ .paws{grid-template-columns:1fr}
+ .welcome-mat{grid-template-columns:1fr}
+ .seal{justify-self:start}
+ .deco--side{display:none}
  .toc ol{grid-template-columns:repeat(3,minmax(0,1fr))}
  .cover{grid-template-columns:1fr}
  .cover__photo{min-height:0;aspect-ratio:4/3}
@@ -137,6 +154,10 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
  .cover p{font-size:15px}
  .cover__bird{width:120px;padding:10px 10px 2px}
  footer{display:none}
+ .close{padding-top:.4in!important;padding-bottom:1.1in!important}
+ .close h2{font-size:28px}
+ .close .deco--strip{height:90px!important}
+ #help .contacts{margin-top:16px} #help .next{margin-top:18px}
  .pb{break-before:page;min-height:11in}
  .forest.pb,#help{min-height:0}
  .forest.pb{padding-bottom:.35in}
@@ -148,7 +169,9 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
  h2{font-size:32px} .lede{font-size:15px} .stats b{font-size:40px!important}
  .split{grid-template-columns:1.1fr .9fr} .split--flip>:first-child{order:2}
  .cards{grid-template-columns:1fr 1fr;gap:16px}
- .rules,.contacts,.groups{grid-template-columns:repeat(3,1fr);gap:14px}
+ .rules,.contacts,.groups,.paws{grid-template-columns:repeat(3,1fr);gap:14px}
+ .welcome-mat{grid-template-columns:1.3fr .7fr} .seal{justify-self:end;width:120px;height:120px;font-size:18px}
+ .deco--side{display:block}
  .stats{grid-template-columns:repeat(4,1fr)}
  .place p,.rule p,.contact p,.groups li,.near span{font-size:12.5px}
  .near li{grid-template-columns:7em 1fr}
@@ -159,7 +182,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 
 <header class="cover">
   <div class="cover__photo"><img src="img/cover.jpg" alt="The Meadowlark's front garden, full of lavender and daisies, with Adirondack chairs on the porch"></div>
-  <div class="cover__panel">
+  <div class="cover__panel tex">
+    <img class="deco" src="art/bamboo-mist.svg" alt="" style="right:-12%;bottom:4%;width:95%;opacity:.28">
     <div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="50" fill="#b87333"></circle><g fill="none" stroke="#FBF6EE" stroke-width="2.6" stroke-linecap="round"><path d="M13 31 C 16 52, 32 68, 54 68 C 72 68, 84 55, 87 37"></path><path d="M19 36 C 30 44, 50 48, 66 44 C 74 42, 80 38, 83 34"></path><path d="M26 30 C 30 40, 38 47, 52 49"></path><path d="M41 40 C 52 36, 64 36, 76 42"></path><path d="M20 41 C 24 54, 36 62, 52 63 C 64 64, 74 58, 78 47"></path><path d="M35 54 C 44 58, 58 58, 70 53"></path><path d="M38 69 C 46 70, 52 70, 56 69"></path><path d="M40 58 C 46 61, 52 61, 58 60"></path></g></svg>
 <div>Nestwell<small>STAYS · SALEM, OREGON</small></div></div>
     <div>
@@ -181,11 +205,13 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
     <li><a href="#nearby"><span>3</span>Close to everything</a></li>
     <li><a href="#salem"><span>4</span>Around Salem</a></li>
     <li><a href="#neighbors"><span>5</span>Good neighbors</a></li>
-    <li><a href="#help"><span>6</span>Help and contacts</a></li>
+    <li><a href="#pets"><span>6</span>Pets welcome</a></li>
+    <li><a href="#help"><span>7</span>Help and contacts</a></li>
   </ol>
 </nav>
 
-<section class="band pb">
+<section class="band pb tex">
+  <img class="deco deco--side" src="art/seigaiha-indigo.svg" alt="" style="left:0;bottom:0;width:40%;opacity:.18">
   <div class="wrap split">
     <div>
       <p class="kicker">A note from us</p>
@@ -199,7 +225,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band pb" id="front-row" style="background:var(--sage)">
+<section class="band pb tex" id="front-row" style="background:var(--sage);padding-bottom:clamp(120px,14vw,170px)">
+  <div class="deco deco--strip" aria-hidden="true" style="background-image:url(art/pine-islands.svg);bottom:-6px;height:clamp(110px,13vw,160px);object-fit:cover;object-position:center top;opacity:.75"></div>
   <div class="wrap split split--flip">
     <div>
       <p class="kicker">1 · Your front row</p>
@@ -218,7 +245,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band forest pb" id="pringle-creek">
+<section class="band forest pb tex" id="pringle-creek" style="padding-bottom:clamp(96px,10vw,120px)">
+  <div class="deco deco--strip" aria-hidden="true" style="background-image:url(art/seigaiha-forest.svg);bottom:0;height:72px;opacity:.9"></div>
   <div class="wrap">
     <p class="kicker" style="color:var(--gold)">2 · Pringle Creek Community</p>
     <h2>A neighborhood built around the outdoors</h2>
@@ -232,7 +260,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band">
+<section class="band tex">
   <div class="wrap">
     <div class="cards">
       <article class="place">
@@ -263,7 +291,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band pb" id="nearby" style="background:var(--paper2)">
+<section class="band pb tex" id="nearby" style="background:var(--paper2)">
+  <img class="deco deco--side" src="art/bamboo-mist.svg" alt="" style="right:0;bottom:0;width:52%;opacity:.55">
   <div class="wrap split">
     <div>
       <p class="kicker">3 · Close to everything</p>
@@ -280,7 +309,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band pb" id="salem">
+<section class="band pb tex" id="salem" style="padding-bottom:clamp(130px,13vw,150px)">
+  <div class="deco deco--strip" aria-hidden="true" style="background-image:url(art/seigaiha-indigo.svg);bottom:0;height:64px;opacity:.45"></div>
   <div class="wrap">
     <p class="kicker">4 · Around Salem</p>
     <h2>Our favorite things to do</h2>
@@ -324,7 +354,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band pb" id="neighbors" style="background:var(--sage)">
+<section class="band pb tex" id="neighbors" style="background:var(--sage)">
+  <img class="deco deco--side" src="art/pine-islands.svg" alt="" style="right:-3%;top:18px;width:40%;opacity:.6">
   <div class="wrap">
     <p class="kicker">5 · Being a good neighbor</p>
     <h2>A few community basics</h2>
@@ -333,16 +364,38 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
       <div class="rule"><h3>Quiet hours</h3><p>From 10pm to 8am, keep noise low, and keep music or TV from being heard outside at any hour.</p></div>
       <div class="rule"><h3>Smoke-free</h3><p>No smoking or vaping indoors. Cannabis isn't allowed anywhere on the property, indoors or out, under HOA rules.</p></div>
       <div class="rule"><h3>Garbage and recycling</h3><p>Use the community's shared garbage and recycling area shown on the map, and sort recycling as marked on the bins.</p></div>
-      <div class="rule"><h3>Dogs on the trails</h3><p>It's a dog-friendly neighborhood. HOA rules say every dog stays leashed outdoors, and owners pick up after them.</p></div>
+      <div class="rule"><h3>Shared spaces</h3><p>The trails, Painters Hall and the glasshouses belong to everyone here. Enjoy them, and leave them as you found them.</p></div>
       <div class="rule"><h3>Orchards and gardens</h3><p>Pick a little, never all of it, and never for resale. Stay on the paths through planted beds.</p></div>
       <div class="rule"><h3>Something broke?</h3><p>Accidents happen. Tell us right away. Small things usually cost you nothing, and we'll agree on anything bigger together.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band pb" id="help">
+<section class="band pb tex pets" id="pets">
+  <img class="deco deco--side" src="art/bamboo-mist.svg" alt="" style="right:-6%;top:0;width:48%;opacity:.5">
   <div class="wrap">
-    <p class="kicker">6 · Help and contacts</p>
+    <div class="welcome-mat">
+      <div>
+        <p class="kicker">6 · Pets welcome</p>
+        <h2>Your pets are our guests too</h2>
+        <p class="lede">We're a pet-welcoming family, and we love meeting the four-legged members of yours. Pringle Creek is a wonderful place to be a dog: soft trails, a creek to sniff along and neighbors who stop to say hello.</p>
+      </div>
+      <div class="seal">Pets<br>welcome<small>NESTWELL</small></div>
+    </div>
+    <div class="paws">
+      <div class="rule"><h3>Before they arrive</h3><p>Tell us who's coming: name, breed and size. Each Nestwell home has its own pet plan, so we'll confirm it with you and have the house ready for them.</p></div>
+      <div class="rule"><h3>Settling in</h3><p>A new place takes a day or two to feel like home. Bring their bed, bowls and a favorite toy, and keep a towel by the door for rainy Oregon paws.</p></div>
+      <div class="rule"><h3>When you head out</h3><p>If your pet gets anxious alone, a crate or one closed-off room keeps them calm and safe until you're back.</p></div>
+      <div class="rule"><h3>Walks around the neighborhood</h3><p>Pringle Creek asks that dogs stay on a leash outdoors. Bring bags on every walk and drop them in the community bins, and the neighbors will be as happy to see your pup as we are.</p></div>
+      <div class="rule"><h3>Gardens, orchard and bees</h3><p>Keep pets on the paths and out of the planted beds, and give the beehives a wide berth. Curious noses and bees don't mix.</p></div>
+      <div class="rule"><h3>Room to run</h3><p>For off-leash play, Minto-Brown Island Park has a huge dog area by the river. Ask us for our favorite local vet, groomer and pet store too.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band pb tex" id="help">
+  <div class="wrap">
+    <p class="kicker">7 · Help and contacts</p>
     <h2>Call or text us, any time</h2>
     <p class="lede">No question is too small. If something seems off in the house, tell us early so we can fix it.</p>
     <div class="contacts">
@@ -358,7 +411,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
   </div>
 </section>
 
-<section class="band close" style="background:var(--forest);color:var(--cream)">
+<section class="band close forest tex" style="padding-bottom:clamp(120px,12vw,150px)">
+  <div class="deco deco--strip" aria-hidden="true" style="background-image:url(art/pine-islands-night.svg);bottom:-4px;height:130px;object-position:center top;opacity:.9"></div>
   <div class="wrap split">
     <div>
       <h2>Welcome to the neighborhood</h2>
