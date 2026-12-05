@@ -116,6 +116,13 @@ img{display:block;width:100%;height:100%;object-fit:cover}
 .cover__panel{overflow:hidden}
 .pets{background:light-dark(#F6DCCF,#3a2620)}
 .pets .rule{background:light-dark(#fdf3ec,#2c1f1a);border-color:light-dark(#efc9b6,#4a3028)}
+.petinfo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
+.petinfo>div{background:light-dark(#fdf3ec,#2c1f1a);border:1px solid light-dark(#efc9b6,#4a3028);border-radius:14px;padding:20px 22px}
+.petinfo ul{list-style:none;margin:10px 0 0;padding:0}
+.petinfo li{padding:10px 0;border-top:1px solid light-dark(#efc9b6,#4a3028);font-size:15px;color:var(--soft)}
+.petinfo li b{display:block;color:var(--ink);font-size:16px}
+.petinfo .ph{font-weight:700;color:var(--ink);white-space:nowrap}
+.petinfo .er h3{color:var(--persimmon)}
 .paws{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:28px}
 .welcome-mat{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:end}
 .seal{justify-self:end;width:150px;height:150px;border-radius:50%;background:var(--persimmon);color:#fff;display:grid;place-items:center;text-align:center;font-family:"DM Serif Display",serif;font-size:22px;line-height:1.1;transform:rotate(-6deg);box-shadow:inset 0 0 0 6px rgba(255,255,255,.25),inset 0 0 0 8px var(--persimmon),inset 0 0 0 9px rgba(255,255,255,.6)}
@@ -124,6 +131,7 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
 
 @media(max-width:860px){
  .paws{grid-template-columns:1fr}
+ .petinfo{grid-template-columns:1fr}
  .welcome-mat{grid-template-columns:1fr}
  .seal{justify-self:start}
  .deco--side{display:none}
@@ -170,6 +178,8 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
  .split{grid-template-columns:1.1fr .9fr} .split--flip>:first-child{order:2}
  .cards{grid-template-columns:1fr 1fr;gap:16px}
  .rules,.contacts,.groups,.paws{grid-template-columns:repeat(3,1fr);gap:14px}
+ .petinfo{grid-template-columns:1fr 1fr;gap:14px;margin-top:14px} .petinfo>div{padding:12px 14px} .petinfo li{font-size:11.5px;padding:6px 0} .petinfo li b{font-size:12.5px}
+ .pets .rule{padding:12px 14px} .pets .rule h3{font-size:17px} .pets .paws{margin-top:14px}
  .welcome-mat{grid-template-columns:1.3fr .7fr} .seal{justify-self:end;width:120px;height:120px;font-size:18px}
  .deco--side{display:block}
  .stats{grid-template-columns:repeat(4,1fr)}
@@ -388,7 +398,26 @@ footer{font-size:14px;color:var(--soft);border-top:1px solid var(--line)}
       <div class="rule"><h3>When you head out</h3><p>If your pet gets anxious alone, a crate or one closed-off room keeps them calm and safe until you're back.</p></div>
       <div class="rule"><h3>Walks around the neighborhood</h3><p>Pringle Creek asks that dogs stay on a leash outdoors. Bring bags on every walk and drop them in the community bins, and the neighbors will be as happy to see your pup as we are.</p></div>
       <div class="rule"><h3>Gardens, orchard and bees</h3><p>Keep pets on the paths and out of the planted beds, and give the beehives a wide berth. Curious noses and bees don't mix.</p></div>
-      <div class="rule"><h3>Room to run</h3><p>For off-leash play, Minto-Brown Island Park has a huge dog area by the river. Ask us for our favorite local vet, groomer and pet store too.</p></div>
+      <div class="rule"><h3>Room to run</h3><p>For off-leash play, Minto-Brown Island Park has a huge dog area by the river, a short drive from home.</p></div>
+    </div>
+    <div class="petinfo">
+      <div class="er">
+        <h3>Emergency vets</h3>
+        <p style="margin:0;font-size:15px;color:var(--soft)">Open nights and weekends. Call on your way so they're ready for you.</p>
+        <ul>
+          <li><b>Wilvet Salem</b>24-hour emergency hospital · 120 Ramsgate Square SE · about 2 miles, 5 minutes<br><span class="ph">503-741-8858</span> · <a href="https://wilvetsalem.com">wilvetsalem.com</a></li>
+          <li><b>Salem Veterinary Emergency Clinic</b>3215 Market St NE · about 4.5 miles, 10 to 15 minutes<br><span class="ph">503-588-8082</span> · <a href="https://www.salemervet.com">salemervet.com</a></li>
+          <li><b>ASPCA Animal Poison Control</b>24 hours, if your pet eats something it shouldn't (a fee may apply)<br><span class="ph">888-426-4435</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Food, treats and supplies</h3>
+        <p style="margin:0;font-size:15px;color:var(--soft)">Both are on Commercial Street, just west of Pringle Creek.</p>
+        <ul>
+          <li><b>Petco</b>4450 Commercial St SE, in the Hilfiker Shopping Center · about 2.3 miles, 6 minutes<br><span class="ph">503-364-1504</span></li>
+          <li><b>South Salem Pet Supply</b>Independently owned dog and cat shop · 4655 Commercial St SE · about 2.5 miles, 6 minutes<br><span class="ph">503-585-0553</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
